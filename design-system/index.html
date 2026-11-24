@@ -81,7 +81,7 @@
   --sh-1: 0 1px 2px rgba(11,20,32,0.06), 0 1px 0 rgba(11,20,32,0.03);
   --sh-2: 0 4px 12px -2px rgba(11,20,32,0.08), 0 2px 4px rgba(11,20,32,0.04);
   --sh-3: 0 12px 32px -8px rgba(11,20,32,0.14), 0 4px 12px -4px rgba(11,20,32,0.06);
-  --sh-focus: 0 0 0 3px color-mix(in srgb, var(--brand-accent) 30%, transparent);
+  --sh-focus: var(--focus-ring); /* blue, same as Figma Focus/Ring and the live account site */
 
   /* Layout */
   --header-h: 60px;
@@ -418,6 +418,7 @@ a { color: inherit; }
   font-family: var(--font-ui);
 }
 .btn:hover { background: var(--color-action-main-bg-hover); color: var(--color-action-main-text); }
+.btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 .btn--m  { height: 44px; line-height: 44px; padding: 0 20px; font-size: 16px; }
 .btn--s  { height: 40px; line-height: 40px; padding: 0 16px; font-size: 14px; }
 .btn--xs { height: 32px; line-height: 32px; padding: 0 14px; font-size: 12px; gap: 6px; }
@@ -468,7 +469,7 @@ a { color: inherit; }
   font-size: 14px; font-family: var(--font-ui);
   transition: border-color 0.12s ease, box-shadow 0.12s ease;
 }
-.input:focus, .select:focus { outline: none; border-color: var(--brand-accent); box-shadow: var(--sh-focus); }
+.input:focus, .select:focus { outline: none; border-color: var(--color-border-focus); box-shadow: var(--sh-focus); }
 .input::placeholder { color: var(--text-subtle); }
 .hint { font-size: 12px; color: var(--text-muted); }
 .error-hint { font-size: 12px; color: var(--danger); display: flex; align-items: center; gap: 4px;}
@@ -953,7 +954,7 @@ a { color: inherit; }
       <h3 class="section__h3">Other states</h3>
       <div class="demo demo--row">
         <button class="btn btn-signup">Default</button>
-        <button class="btn btn-signup" style="background: #d98017;">Hover</button>
+        <button class="btn btn-signup is-hover">Hover</button>
         <button class="btn btn-signup" style="box-shadow: var(--sh-focus);">Focused</button>
         <button class="btn btn-signup" disabled>Disabled</button>
         <button class="btn btn-signup"><svg class="ic-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" stroke-dasharray="40 20"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="1s" repeatCount="indefinite"/></circle></svg>Loading</button>
@@ -1048,7 +1049,7 @@ a { color: inherit; }
               <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px; font-family: var(--font-ui); text-transform: uppercase; letter-spacing: 0.06em;">Checkbox / Radio</div>
               <div style="display: flex; flex-direction: column; gap: 10px;">
                 <label style="display:flex; gap:10px; align-items: center; font-size: 14px; cursor: pointer;">
-                  <span style="width: 18px; height: 18px; background: var(--brand-accent); border-radius: 4px; display:inline-flex; align-items: center; justify-content: center;"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M1.5 5l2.5 2.5L8.5 2"/></svg></span>
+                  <span style="width: 18px; height: 18px; background: var(--color-control-selected); border-radius: 4px; display:inline-flex; align-items: center; justify-content: center;"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M1.5 5l2.5 2.5L8.5 2"/></svg></span>
                   Enable auto-consolidation
                 </label>
                 <label style="display:flex; gap:10px; align-items: center; font-size: 14px; cursor: pointer;">
@@ -1056,7 +1057,7 @@ a { color: inherit; }
                   Send weekly summary emails
                 </label>
                 <label style="display:flex; gap:10px; align-items: center; font-size: 14px; cursor: pointer;">
-                  <span style="width: 18px; height: 18px; border: 1.5px solid var(--brand-accent); border-radius: 50%; display:inline-flex; align-items: center; justify-content: center;"><span style="width:8px;height:8px;background:var(--brand-accent);border-radius:50%;"></span></span>
+                  <span style="width: 18px; height: 18px; border: 1.5px solid var(--color-control-selected); border-radius: 50%; display:inline-flex; align-items: center; justify-content: center;"><span style="width:8px;height:8px;background:var(--color-control-selected);border-radius:50%;"></span></span>
                   Ship via DHL (fastest)
                 </label>
                 <label style="display:flex; gap:10px; align-items: center; font-size: 14px; color: var(--text-muted); cursor: pointer;">
@@ -1068,7 +1069,7 @@ a { color: inherit; }
             <div>
               <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px; font-family: var(--font-ui); text-transform: uppercase; letter-spacing: 0.06em;">Toggle</div>
               <label style="display: flex; gap: 12px; align-items: center; font-size: 14px; cursor:pointer;">
-                <span style="width:36px;height:22px;background:var(--brand-accent);border-radius:999px;position:relative;display:inline-block;"><span style="position:absolute;top:3px;left:17px;width:16px;height:16px;background:#fff;border-radius:50%;"></span></span>
+                <span style="width:36px;height:22px;background:var(--color-control-selected);border-radius:999px;position:relative;display:inline-block;"><span style="position:absolute;top:3px;left:17px;width:16px;height:16px;background:#fff;border-radius:50%;"></span></span>
                 Notify me when packages arrive
               </label>
             </div>
