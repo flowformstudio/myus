@@ -1,36 +1,36 @@
-/* MyUS Design System tokens — v0.2 (2026-11-24)
+/* MyUS Design System tokens — v0.3 (2026-11-24)
    Names and values mirror the variables in the Figma library "MyUS Design System"
    (1 · Primitives, 2 · Semantic, 3 · Layout). Each Figma variable's WEB code syntax
    is the custom property below. Change a value here and in Figma under the same name. */
 :root {
-  /* 1 · Primitives */
+  /* 1 · Primitives (numbers run light to dark) */
   --navy-900: #10283d;
-  --blue-50: #e8f3fd;
   --blue-100: #e0eef9;
   --blue-500: #0c71c9;
   --blue-700: #085496;
   --orange-50: #fff3e4;
-  --orange-700: #ff981f;
-  --orange-750: #d98017;
+  --orange-500: #ff981f;
+  --orange-600: #ff7a00;
+  --orange-700: #d98017;
   --orange-800: #ed6812;
   --orange-900: #8a4b00;
   --grey-50: #f7f9fc;
-  --grey-75: #f0f2f5;
   --grey-100: #f1f4f9;
+  --grey-150: #e6ebee;
   --grey-200: #e0e6eb;
   --grey-300: #b6c1d2;
   --grey-400: #a9b4bc;
   --grey-500: #667793;
   --grey-600: #6f7377;
-  --grey-650: #5a6670;
   --grey-700: #65676a;
+  --grey-800: #5a6670;
   --green-100: #ccffda;
   --green-500: #18873d;
   --green-700: #157633;
   --yellow-100: #fff1cc;
   --yellow-600: #c2861d;
-  --orange-600: #ff7a00;
   --red-100: #ffcccc;
+  --red-400: #ff5750;
   --red-500: #d13138;
   --red-700: #a3161d;
   --base-white: #ffffff;
@@ -51,8 +51,8 @@
   --color-links-subtle: var(--blue-100);
   --color-border-default: var(--grey-200);
   --color-border-strong: var(--grey-300);
-  --color-action-signup-bg: var(--orange-700);
-  --color-action-signup-bg-hover: var(--orange-750);
+  --color-action-signup-bg: var(--orange-500);
+  --color-action-signup-bg-hover: var(--orange-700);
   --color-action-signup-text: var(--navy-900);
   --color-action-main-bg: var(--blue-500);
   --color-action-main-bg-hover: var(--blue-700);
@@ -70,10 +70,10 @@
   --color-feedback-danger-bg: var(--red-100);
   --color-feedback-warning-bg: var(--yellow-100);
   --color-feedback-warning-border: var(--orange-600);
-  --color-feedback-neutral-bg: var(--grey-75);
+  --color-feedback-neutral-bg: var(--grey-100);
   --color-feedback-neutral-border: var(--grey-400);
-  --color-text-label: var(--grey-650);
-  --color-text-placeholder: var(--grey-650);
+  --color-text-label: var(--navy-900);
+  --color-text-placeholder: var(--grey-800);
   --color-text-success: var(--green-700);
   --color-text-warning: var(--orange-900);
   --color-text-danger: var(--red-700);
@@ -85,12 +85,19 @@
   --color-bg-row-hover: var(--grey-50);
   --color-border-input: var(--grey-400);
   --color-border-focus: var(--blue-500);
-  --color-border-error: var(--red-500);
+  --color-border-error: var(--red-400);
+  --color-border-table: var(--grey-150);
+  --color-border-input-hover: var(--grey-500);
+  --color-bg-row-selected: var(--blue-100);
+  --color-text-neutral: var(--grey-700);
+  --color-feedback-success-border: var(--green-500);
+  --color-feedback-danger-border: var(--red-500);
   --color-control-selected: var(--blue-500);
   --color-control-on-selected: var(--base-white);
 
   /* 3 · Layout */
   --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-20: 20px;
   --space-24: 24px; --space-32: 32px; --space-48: 48px; --space-64: 64px; --space-96: 96px;
+  --focus-ring: 0 0 0 3px rgba(12, 113, 201, .35); /* Figma effect style Focus/Ring */
   --radius-4: 4px; --radius-6: 6px; --radius-12: 12px; --radius-18: 18px; --radius-full: 999px;
 }
