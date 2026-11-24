@@ -13,6 +13,7 @@
   --orange-700: #ff981f;
   --orange-750: #d98017;
   --orange-800: #ed6812;
+  --orange-900: #8a4b00;
   --grey-50: #f7f9fc;
   --grey-75: #f0f2f5;
   --grey-100: #f1f4f9;
@@ -31,6 +32,7 @@
   --orange-600: #ff7a00;
   --red-100: #ffcccc;
   --red-500: #d13138;
+  --red-700: #a3161d;
   --base-white: #ffffff;
 
   /* 2 · Semantic */
@@ -73,6 +75,11 @@
   --color-text-label: var(--grey-650);
   --color-text-placeholder: var(--grey-650);
   --color-text-success: var(--green-700);
+  --color-text-warning: var(--orange-900);
+  --color-text-danger: var(--red-700);
+  --color-icon-default: var(--navy-900);
+  --color-icon-disabled: var(--grey-400);
+  --color-icon-link: var(--blue-500);
   --color-bg-field: var(--base-white);
   --color-bg-field-disabled: var(--grey-100);
   --color-bg-row-hover: var(--grey-50);
