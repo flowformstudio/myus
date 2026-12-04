@@ -7,6 +7,11 @@
       "permanent": false
     },
     {
+      "source": "/design-system/review-002b6094c496",
+      "destination": "/design-system/#review",
+      "permanent": false
+    },
+    {
       "source": "/family-h",
       "destination": "/family",
       "permanent": false
