@@ -432,3 +432,4 @@ body { background: var(--ink-50); }
 .sidebar-link-active .nav-ic { filter: brightness(0) saturate(100%) invert(12%) sepia(40%) saturate(1400%) hue-rotate(185deg) brightness(92%) contrast(98%); }
 /* Small screens: the remove-favourite ✕ in the menu is always visible (no hover needed) */
 @media (max-width: 900px) { .sidebar-fav-remove { opacity: 1; } }
+.sidebar-link-active .nav-ic.nav-ic-filled { filter: none; }

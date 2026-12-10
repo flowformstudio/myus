@@ -43,6 +43,9 @@
     // Mark the active sidebar link
     const active = document.querySelector(`.sidebar-link[data-page="${page}"]`);
     if (active) active.classList.add('sidebar-link-active');
+    // Active item shows its filled icon when one exists (e.g. MyUS Family)
+    const activeIc = active && active.querySelector('img[data-active-src]');
+    if (activeIc) { activeIc.src = activeIc.dataset.activeSrc; activeIc.classList.add('nav-ic-filled'); } // data-active-src is already rewritten by fix()
     await renderFavorites();
     wireMobileMenu();
   }
