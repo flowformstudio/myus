@@ -16,7 +16,7 @@
   cursor: pointer;
   padding: 6px 10px; border-radius: var(--r);
 }
-.favorite-toggle:hover { background: rgba(255,152,31,0.08); }
+.favorite-toggle:hover { background: var(--color-bg-icon-hover); }
 .favorite-toggle svg { color: var(--orange-500); }
 
 .schedule-row {

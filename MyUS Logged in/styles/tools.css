@@ -298,7 +298,7 @@
 .sc-field { display: flex; flex-direction: column; gap: 6px; }
 .sc-label { font-size: 14px; color: #10283d; }
 .sc-panel .mp-select, .sc-panel .mp-input {
-  background: #fff;
+  background-color: #fff; /* colour only, so the select keeps its arrow */
 }
 
 .sc-weight {
@@ -354,6 +354,8 @@
   display: flex; align-items: center; justify-content: space-between;
   flex-wrap: wrap; gap: 16px;
 }
+/* Edge to edge, like the dashboard's page header (Igor 12-10). */
+.main > .loc-page-head { margin-left: 0; margin-right: 0; margin-top: 0; }
 .loc-page-title { display: flex; align-items: center; gap: 14px; }
 .loc-page-flag {
   width: 36px; height: 36px; border-radius: 50%;
@@ -367,7 +369,9 @@
   padding: 4px;
   line-height: 1;
 }
-.loc-fav-btn.is-fav { color: #F6B61C; }
+.loc-fav-btn { border-radius: 50%; }
+.loc-fav-btn:hover { background: var(--color-bg-icon-hover); }
+.loc-fav-btn.is-fav { color: #FFD31F; }
 .loc-fav-label { font-size: 14px; color: #5a6670; }
 
 .loc-schedule { display: flex; align-items: center; gap: 12px; }
@@ -398,10 +402,12 @@
   gap: 20px;
 }
 .location-main .loc-grid {
-  margin: 20px 28px 0;
+  margin: 8px 28px 0; /* + the main's 20px gap = 28px, same as the side padding (Igor 12-10) */
 }
 @media (max-width: 900px) {
-  .loc-grid { grid-template-columns: 1fr; }
+  .loc-grid { grid-template-columns: minmax(0, 1fr); }
+  .loc-grid > * { min-width: 0; }
+  .loc-packages { overflow-x: auto; } /* one column: the package table scrolls inside its card */
 }
 
 .loc-packages, .loc-ship-card {
@@ -425,6 +431,16 @@
 .loc-empty-text { font-size: 14px; color: #a9b4bc; margin: 0; }
 
 .loc-side { display: flex; flex-direction: column; gap: 20px; }
+.loc-side > [data-ship-request]:empty { display: none; } /* empty slot pushed the banner 20px below the packages card */
+.loc-banner-ph {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-height: 160px; padding: 24px; text-align: center;
+  background: #f6f8fa; border: 1px dashed var(--ink-300, #a9b4bc); border-radius: 6px;
+  color: #667793;
+}
+.loc-banner-ph svg { width: 28px; height: 28px; margin-bottom: 4px; }
+.loc-banner-ph-title { font-size: 14px; font-weight: 600; color: #10283d; }
+.loc-banner-ph-sub { font-size: 12px; }
 .loc-ship-btn {
   width: 100%;
   font: inherit; font-size: 14px; font-weight: 600;

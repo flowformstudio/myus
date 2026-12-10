@@ -34,7 +34,7 @@
   border-radius: 4px;
   transition: background .12s ease, transform .08s ease, color .12s ease;
 }
-.fav-icon:hover { background: rgba(246, 182, 28, 0.12); }
+.fav-icon:hover { background: var(--color-bg-icon-hover); }
 .fav-icon:active { transform: scale(0.92); }
 .fav-icon.star  { color: #F6B61C; }
 .fav-icon.heart { color: #DA2D38; }
@@ -53,7 +53,7 @@
   border-radius: 4px;
   transition: background .12s ease, transform .08s ease;
 }
-.loc-card-fav:hover { background: rgba(246, 182, 28, 0.12); }
+.loc-card-fav:hover { background: var(--color-bg-icon-hover); }
 .loc-card-fav:active { transform: scale(0.92); }
 
 /* ─── Page header right-side counter ─────────────────────────────────── */
@@ -185,7 +185,7 @@
 /* ─── Clickable location rows ("big hover") ──────────────────────────── */
 .loc-row-link { cursor: pointer; transition: background .14s ease, box-shadow .14s ease; }
 .loc-row-link td { transition: background .14s ease; position: relative; }
-.loc-row-link:hover td { background: var(--blue-050); }
+.loc-row-link:hover td { background: var(--color-bg-row-hover); }
 /* left accent bar + lift, drawn on the first cell so it reads as one row */
 .loc-row-link:hover td:first-child { box-shadow: inset 4px 0 0 var(--blue-600); }
 .loc-row-link:hover .country-link { color: var(--blue-600); }
@@ -314,7 +314,7 @@
   color: var(--ink-500); cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
 }
-.modal-close:hover { background: var(--ink-50); color: var(--navy-900); }
+.modal-close:hover { background: var(--color-bg-icon-hover); color: var(--navy-900); }
 .modal-body {
   padding: var(--s-5);
   overflow-y: auto;
@@ -359,7 +359,7 @@
   transition: background .15s;
   cursor: copy;
 }
-.address-grid .value-row:hover { background: var(--ink-50); }
+.address-grid .value-row:hover { background: var(--color-bg-row-hover); }
 .address-grid .copy-icon {
   margin-left: auto;
   color: var(--ink-500);

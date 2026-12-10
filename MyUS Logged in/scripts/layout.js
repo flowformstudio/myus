@@ -43,8 +43,63 @@
     // Mark the active sidebar link
     const active = document.querySelector(`.sidebar-link[data-page="${page}"]`);
     if (active) active.classList.add('sidebar-link-active');
+    await renderFavorites();
     wireMobileMenu();
   }
+
+  // Favorite locations in the left menu, as in Shop & Ship: every starred
+  // location gets a link under All Addresses, in the order it was starred.
+  // A favorite is only a shortcut (Karen, 12-10); it changes nothing else.
+  // Same storage key as scripts/addresses.js, which fires "myus:favs" on change.
+  const FAV_KEY = 'myus.facility-favs.v1';
+  let FACILITIES = null;
+  const escHtml = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  async function renderFavorites() {
+    const anchor = document.querySelector('[data-fav-anchor]');
+    if (!anchor) return;
+    if (!FACILITIES) {
+      try {
+        const r = await fetch(root + 'data/facilities.json', { cache: 'no-store' });
+        FACILITIES = await r.json();
+      } catch (e) { console.error('layout: favorites', e); return; }
+    }
+    let codes = null;
+    try { codes = JSON.parse(localStorage.getItem(FAV_KEY) || 'null'); } catch (e) {}
+    if (!Array.isArray(codes)) codes = FACILITIES.favorites || [];
+    const byCode = (c) => FACILITIES.facilities.find((f) => f.code === c);
+    const current = page === 'location' ? new URLSearchParams(location.search).get('code') : null;
+
+    const nav = anchor.parentElement;
+    nav.querySelectorAll('[data-fav-link]').forEach((n) => n.remove());
+    // No star at rest (Igor 12-10). Hovering or focusing the row shows a small
+    // remove button, which takes the location out of favorites everywhere.
+    anchor.insertAdjacentHTML('afterend', codes.map(byCode).filter(Boolean).map((f) =>
+      `<div class="sidebar-fav" data-fav-link>
+        <a class="sidebar-link${f.code === current ? ' sidebar-link-active' : ''}" href="${root}pages/location.html?code=${f.code}"${f.code === current ? ' aria-current="page"' : ''}>
+          <span class="loc-avatar" style="background-image:url('${escHtml(f.flag)}')"></span>
+          <span class="sidebar-fav-name">${escHtml(f.name)}</span>
+        </a>
+        <button class="sidebar-fav-remove" type="button" data-fav-remove="${f.code}" aria-label="Remove ${escHtml(f.name)} from favorites" title="Remove from favorites">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>
+        </button>
+      </div>`).join(''));
+  }
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-fav-remove]');
+    if (!btn) return;
+    let codes = null;
+    try { codes = JSON.parse(localStorage.getItem(FAV_KEY) || 'null'); } catch (err) {}
+    if (!Array.isArray(codes)) codes = (FACILITIES && FACILITIES.favorites) || [];
+    codes = codes.filter((c) => c !== btn.dataset.favRemove);
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(codes)); } catch (err) {}
+    const next = btn.closest('[data-fav-link]').nextElementSibling;
+    window.dispatchEvent(new CustomEvent('myus:favs', { detail: { from: 'menu' } }));
+    // Keep keyboard focus in the menu after the row disappears.
+    (next && next.querySelector('a') || document.querySelector('[data-fav-anchor]'))?.focus();
+  });
+  window.addEventListener('myus:favs', renderFavorites);
+  window.addEventListener('storage', (e) => { if (e.key === FAV_KEY) renderFavorites(); });
 
   // Mobile drawer wiring — hamburger ↔ sidebar slide-in, with backdrop, Esc,
   // auto-close on link click, and auto-close on resize past the breakpoint.

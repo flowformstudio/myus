@@ -7,6 +7,13 @@
    ────────────────────────────────────────────────────────────────────── */
 
 :root {
+  /* ─── Hover, one set for the whole demo (Igor 12-10) ─────────────────
+     Same values as the design system (design-system/tokens.css):
+     rows, list items, menu links → color-bg-row-hover (grey-50)
+     small icon buttons (star, ✕, close) → grey-200, a step darker so they
+     still show inside a hovered row. */
+  --color-bg-row-hover: #f7f9fc;
+  --color-bg-icon-hover: #e0e6eb;
   /* ─── Brand / primary palette ─────────────────────────────────────── */
   --navy-900: #10283D;   /* primary text, headings */
   --navy-800: #1D496F;   /* deep navy accents */

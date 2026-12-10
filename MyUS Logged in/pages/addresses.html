@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Addresses · MyUS.com</title>
+  <link rel="stylesheet" href="../styles/tokens.css?v=h1" />
+  <!-- MyUS Design System tokens (v0.4). Loaded after the page's own tokens so the system values win. -->
+  <link rel="stylesheet" href="../../design-system/tokens.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <link rel="stylesheet" href="../styles/dashboard.css?v=h3" />
+  <link rel="stylesheet" href="../styles/components.css?v=h1" />
+  <link rel="stylesheet" href="../styles/multi.css?v=h1" />
+  <link rel="stylesheet" href="../styles/addresses.css?v=h65" />
+</head>
+<body class="page has-proto-switch" data-page="all-locations">
+
+  <div data-slot="topbar"></div>
+
+  <div class="layout">
+    <div data-slot="sidebar"></div>
+
+    <main class="main">
+
+      <div class="page-header">
+        <div>
+          <h1>My Addresses</h1>
+          <div class="muted" style="margin-top:6px">Your MyUS address at every facility, and what you can do at each one.</div>
+        </div>
+        <span class="page-counter" data-page-counter>… locations</span>
+      </div>
+
+      <section class="ma-card">
+
+        <!-- Left: search + favorites + all locations -->
+        <div class="ma-list">
+          <label class="ma-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" placeholder="Search locations" aria-label="Search locations" data-ma-search />
+          </label>
+
+          <div class="ma-group-title">Favorites · <span data-ma-favs-count>0</span></div>
+          <ul class="ma-rows" data-ma-favs></ul>
+
+          <div class="ma-group-title">All locations · <span data-ma-all-count>0</span></div>
+          <ul class="ma-rows ma-scroll" data-ma-all></ul>
+        </div>
+
+        <!-- Right: the selected facility (one address + facility guide) -->
+        <div class="ma-detail" data-ma-detail data-guide="a" aria-live="polite"></div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <div data-slot="footer"></div>
+
+
+  <!-- Prototype only: switch between the three facility guide layouts -->
+  <div class="proto-switch" role="group" aria-label="Prototype options">
+    <span>Facility guide</span>
+    <button type="button" data-guide-set="a" aria-pressed="true">A1 · List</button>
+    <button type="button" data-guide-set="a2" aria-pressed="false">A2 · Available only</button>
+    <button type="button" data-guide-set="b2" aria-pressed="false">B2 · Icons, available only</button>
+    <button type="button" data-guide-set="c" aria-pressed="false">C1 · Big icons</button>
+    <button type="button" data-guide-set="c2" aria-pressed="false">C2 · Big icons, available only</button>
+    <button type="button" data-guide-set="d" aria-pressed="false">D · Rows</button>
+    <button type="button" data-guide-set="e" aria-pressed="false">E · Tiles</button>
+    <button type="button" data-guide-set="f" aria-pressed="false">F1 · List</button>
+    <button type="button" data-guide-set="f2" aria-pressed="false">F2 · List, blue icons</button>
+    <span class="proto-sep" aria-hidden="true"></span>
+    <span>Counts</span>
+    <button type="button" data-status-set="a" aria-pressed="true">A · Numbers</button>
+    <button type="button" data-status-set="b" aria-pressed="false">B · Badges</button>
+  </div>
+
+  <script src="../scripts/addresses.js?v=44"></script>
+  <script src="../scripts/layout.js?v=3"></script>
+</body>
+</html>

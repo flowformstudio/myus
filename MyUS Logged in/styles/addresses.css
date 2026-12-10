@@ -1,0 +1,968 @@
+/* ──────────────────────────────────────────────────────────────────────
+   MyUS addresses, repurposed from the Shop & Ship build:
+     package pipeline (stats line)      index.html
+     My Addresses locator + guide       index.html, pages/addresses.html
+     All Addresses tiles + table        pages/all-locations.html
+
+   Every colour, space and radius below is a MyUS Design System token from
+   /design-system/tokens.css (v0.4). No raw hex values in this file except
+   the tooltip shadow. Change a token there and this page follows.
+   ────────────────────────────────────────────────────────────────────── */
+
+.ma-card {
+  background: var(--color-bg-page);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-12);
+  padding: var(--space-24);
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: var(--space-24);
+  align-items: start;
+  color: var(--color-text-primary);
+  /* The card reaches the bottom of the window (never shorter than 520px),
+     so the location list grows and shrinks with it. --ma-top is the space
+     above the card plus the gap kept below it. */
+  grid-template-rows: minmax(0, 1fr);
+  min-height: max(520px, calc(100vh - var(--ma-top, 200px)));
+}
+.ma-card:has(.ma-card-head) { grid-template-rows: auto minmax(0, 1fr); --ma-top: 272px; }
+
+.ma-card-head { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-16); flex-wrap: wrap; }
+.ma-card-head h2 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.2; }
+.ma-card-head p { margin: var(--space-4) 0 0; font-size: 14px; color: var(--color-text-secondary); }
+
+/* ─── Left: location list ───────────────────────────────────────────── */
+/* contain: size keeps the long list from setting the card's height: the
+   list takes whatever height the card has and scrolls inside it. */
+.ma-list { min-width: 0; align-self: stretch; contain: size; display: flex; flex-direction: column; }
+.ma-list > * { flex: none; }
+
+.ma-search { position: relative; }
+.ma-search svg {
+  position: absolute; left: var(--space-12); top: 50%; transform: translateY(-50%);
+  width: 16px; height: 16px; color: var(--color-text-placeholder); pointer-events: none;
+}
+.ma-search input {
+  width: 100%; height: 44px;
+  padding: 0 var(--space-12) 0 38px;
+  font: inherit; font-size: 14px; color: var(--color-text-primary);
+  background: var(--color-bg-field);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-6);
+  outline: none;
+}
+.ma-search input::placeholder { color: var(--color-text-placeholder); }
+.ma-search input:hover { border-color: var(--color-border-input-hover); }
+.ma-search input:focus { border-color: var(--color-border-focus); box-shadow: var(--focus-ring); }
+
+.ma-group-title {
+  margin: var(--space-20) 0 var(--space-8);
+  padding: 0 var(--space-8);
+  font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--color-text-eyebrow);
+}
+.ma-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.ma-list > .ma-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+
+.ma-row {
+  display: flex; align-items: center; gap: var(--space-4);
+  border-radius: var(--radius-6);
+}
+.ma-row:hover { background: var(--color-bg-row-hover); }
+.ma-row.is-active { background: var(--color-bg-row-selected); }
+
+.ma-row-main {
+  flex: 1; min-width: 0;
+  display: flex; align-items: center; gap: var(--space-12);
+  padding: var(--space-8);
+  background: none; border: 0; border-radius: var(--radius-6);
+  font: inherit; text-align: left; color: var(--color-text-primary);
+}
+.ma-row-main:focus-visible { box-shadow: var(--focus-ring); }
+.ma-flag {
+  flex: none; width: 24px; height: 24px; border-radius: var(--radius-full);
+  background: var(--color-bg-subtle) center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px var(--color-border-default);
+}
+.ma-row-text { min-width: 0; display: flex; flex-direction: column; }
+.ma-row-main .ma-dots { margin-left: auto; }
+.ma-row-main .ma-row-name { min-width: 0; }
+.ma-row:hover .ma-row-name { text-decoration: underline; text-underline-offset: 3px; } /* as in the left menu (Igor 12-10) */
+.ma-row-name { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ma-row-meta { font-size: 12px; color: var(--color-text-secondary); }
+.ma-row-meta.is-auto { color: var(--color-text-warning); font-weight: 500; }
+
+.ma-tag {
+  flex: none; padding: 2px var(--space-8);
+  font-size: 11px; font-weight: 600; line-height: 16px;
+  border-radius: var(--radius-full);
+  background: var(--color-links-subtle); color: var(--color-links-hover);
+}
+.ma-tag.is-soon { background: var(--color-feedback-neutral-bg); color: var(--color-text-neutral); }
+
+.ma-fav {
+  flex: none; width: 32px; height: 32px; margin-right: var(--space-4);
+  display: grid; place-items: center;
+  background: none; border: 0; border-radius: var(--radius-6);
+  color: var(--color-icon-disabled);
+}
+.ma-fav svg { width: 18px; height: 18px; }
+/* Same yellow star as the left menu (assets/icons/star-filled.svg, #FFD31F). */
+.ma-fav { --ma-star: #FFD31F; }
+.ma-fav:hover { color: var(--ma-star); background: var(--color-bg-icon-hover); } /* neutral, not yellow on yellow (Igor 12-10) */
+.ma-fav.is-fav { color: var(--ma-star); }
+.ma-fav:focus-visible { box-shadow: var(--focus-ring); }
+/* In the list, the empty star stays out of sight until the row is hovered
+   or the star is reached with the keyboard (as in Shop & Ship). */
+.ma-row .ma-fav:not(.is-fav) { opacity: 0; }
+.ma-row:hover .ma-fav, .ma-row .ma-fav:focus-visible { opacity: 1; }
+
+.ma-empty { padding: var(--space-12) var(--space-8); font-size: 13px; color: var(--color-text-secondary); }
+
+/* ─── Right: selected facility ──────────────────────────────────────── */
+.ma-detail {
+  min-width: 0;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-12);
+  padding: var(--space-24);
+  display: grid; gap: var(--space-24);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "head   head"
+    "addr   guide";
+}
+.ma-head   { grid-area: head; }
+
+.ma-addr   { grid-area: addr; }
+.ma-guide  { grid-area: guide; }
+
+/* Header: the whole flag + name + button area opens the location (as in Shop & Ship). */
+.ma-head-link {
+  display: flex; align-items: center; gap: var(--space-12);
+  color: var(--color-text-primary); text-decoration: none; border-radius: var(--radius-6);
+}
+.ma-head-link:focus-visible { box-shadow: var(--focus-ring); }
+.ma-head-link .ma-flag { width: 24px; height: 24px; }
+.ma-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 22px; font-weight: 700; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ma-head-link .ma-btn svg { transition: transform .2s ease-in-out; }
+.ma-head-link:hover .ma-btn { background: var(--color-action-main-bg-hover); border-color: var(--color-action-main-bg-hover); }
+.ma-head-link:hover .ma-btn svg { transform: translateX(2px); }
+
+.ma-status { list-style: none; margin: var(--space-24) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-20); font-size: 14px; }
+.ma-status li { display: inline-flex; align-items: center; gap: 6px; color: var(--color-text-secondary); white-space: nowrap; }
+/* The number carries the status colour (as in Shop & Ship). At 17px (Igor 12-10)
+   yellow-600 and orange-800 are about 3.1:1 on white, under the 4.5:1 AA needs
+   at this size; green, red and blue pass. */
+.ma-status li { align-items: baseline; }
+.ma-status b { font-size: 17px; font-weight: 700; line-height: 1; color: var(--st-num); font-variant-numeric: tabular-nums lining-nums; }
+.ma-status .is-ready   { --st-num: var(--green-500); }
+.ma-status .is-action  { --st-num: var(--red-500); }
+.ma-status .is-review  { --st-num: var(--yellow-600); }
+.ma-status .is-queue   { --st-num: var(--orange-800); }
+.ma-status .is-shipped { --st-num: var(--blue-500); }
+
+/* Option B (prototype switch): the location page's tab style without the pill,
+   count in a coloured badge on the left, then the dark label (Igor 12-10). */
+[data-status-style="b"] .ma-status li,
+[data-status-style="b"] .ma-pipe-sum > span { align-items: center; gap: var(--space-8); color: var(--color-text-primary); font-weight: 600; }
+[data-status-style="b"] .ma-status b,
+[data-status-style="b"] .ma-pipe-sum b {
+  display: inline-grid; place-items: center;
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+  background: var(--st-num); color: #fff;
+  font-size: 11px; font-weight: 700; line-height: 1;
+}
+[data-status-style="b"] .ma-pipe-sum .ma-dot { display: none; }
+.ma-pipe-sum .is-ready   { --st-num: var(--green-500); }
+.ma-pipe-sum .is-action  { --st-num: var(--red-500); }
+.ma-pipe-sum .is-review  { --st-num: var(--yellow-600); }
+.ma-pipe-sum .is-queue   { --st-num: var(--orange-800); }
+.ma-pipe-sum .is-shipped { --st-num: var(--blue-500); }
+.proto-switch .proto-sep { width: 1px; align-self: stretch; margin: 2px var(--space-4); background: rgba(255,255,255,.25); }
+
+/* Buttons: Design System sizes S (40 / 14) and XS (32 / 12) */
+.ma-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
+  height: 40px; padding: 0 var(--space-16);
+  font: inherit; font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap;
+  border: 1px solid var(--color-action-main-bg); border-radius: var(--radius-6);
+  background: var(--color-action-main-bg); color: var(--color-action-main-text);
+  text-decoration: none; cursor: pointer;
+}
+.ma-btn:hover { background: var(--color-action-main-bg-hover); border-color: var(--color-action-main-bg-hover); color: var(--color-action-main-text); }
+.ma-btn:focus-visible { box-shadow: var(--focus-ring); }
+.ma-btn svg { width: 16px; height: 16px; }
+.ma-btn--outline { background: var(--color-bg-page); color: var(--color-action-outline-text); border-color: var(--color-action-outline-border); }
+.ma-btn--outline:hover { background: var(--color-action-outline-bg-hover); color: var(--color-action-outline-text); border-color: var(--color-action-outline-border); }
+.ma-btn--block { width: 100%; }
+.ma-btn--xs { flex: none; height: 32px; padding: 0 var(--space-12); font-size: 12px; }
+
+
+/* Panels shared by address + guide */
+.ma-panel-title {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-8);
+  margin: 0 0 var(--space-8);
+  font-size: 16px; font-weight: 700;
+}
+
+/* Address box: "Copy full address" + format switch on top, lines below (as in Shop & Ship) */
+.ma-addr {
+  align-self: start;
+  border: 1px solid var(--color-border-default); border-radius: var(--radius-12);
+  padding: var(--space-8) var(--space-12) var(--space-4);
+}
+.ma-addr-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); flex-wrap: wrap; margin-bottom: var(--space-4); }
+.ma-copy-all {
+  display: inline-flex; align-items: center; gap: var(--space-8); height: 40px; padding: 0;
+  background: none; border: 0; border-radius: var(--radius-6);
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--color-links-default); cursor: pointer;
+}
+.ma-copy-all:hover { color: var(--color-links-hover); }
+.ma-copy-all:focus-visible { box-shadow: var(--focus-ring); }
+.ma-copy-all svg { width: 16px; height: 16px; }
+.ma-copy-all.is-copied { color: var(--color-text-success); }
+
+.ma-lines { list-style: none; margin: 0; padding: 0; }
+.ma-lines li + li { border-top: 1px solid var(--color-border-table); }
+.ma-line {
+  width: 100%; min-height: 40px;
+  display: grid; grid-template-columns: 80px minmax(0, 1fr) 18px; align-items: center; gap: var(--space-8);
+  padding: var(--space-8);
+  background: none; border: 0; border-radius: var(--radius-6);
+  font: inherit; text-align: left; color: var(--color-text-primary); cursor: pointer;
+}
+.ma-line:hover { background: var(--color-bg-row-hover); }
+.ma-line:focus-visible { box-shadow: var(--focus-ring); }
+.ma-line-label { font-size: 14px; color: var(--color-text-secondary); }
+.ma-line-value { font-size: 14px; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-8); min-width: 0; }
+.ma-line-value > span:first-child { overflow-wrap: anywhere; }
+.ma-suite { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 400; color: var(--color-text-secondary); }
+.ma-suite small { flex: none; }
+.ma-suite small {
+  padding: 2px 6px; border-radius: var(--radius-4);
+  background: var(--orange-50); color: var(--color-text-warning);
+  font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+}
+.ma-line { position: relative; }
+.ma-line-copy { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--space-4); font-size: 12px; font-weight: 600; color: var(--color-icon-link); opacity: 0; }
+.ma-line.is-copied .ma-line-copy { position: absolute; right: var(--space-8); padding-left: var(--space-8); background: var(--color-bg-row-hover); }
+.ma-line-copy svg { width: 18px; height: 18px; }
+.ma-line-copy span { display: none; }
+.ma-line:hover .ma-line-copy, .ma-line:focus-visible .ma-line-copy, .ma-line.is-copied .ma-line-copy { opacity: 1; }
+.ma-line.is-copied .ma-line-copy { color: var(--color-text-success); }
+.ma-line.is-copied .ma-line-copy span { display: inline; }
+
+/* ─── Facility guide ────────────────────────────────────────────────── */
+.ma-features { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-border-table); }
+.ma-feature {
+  display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: var(--space-12);
+  padding: var(--space-12) var(--space-8);
+  border-bottom: 1px solid var(--color-border-table);
+}
+.ma-feature-state { width: 24px; height: 24px; }
+.ma-feature-state svg { width: 24px; height: 24px; }
+.ma-feature.is-yes  .ma-feature-state { color: var(--color-feedback-success); }
+.ma-feature.is-no   .ma-feature-state { color: var(--color-icon-disabled); }
+.ma-feature.is-auto .ma-feature-state { color: var(--color-feedback-warning-border); }
+
+.ma-feature-name { display: flex; align-items: center; gap: var(--space-4); font-size: 14px; font-weight: 600; }
+.ma-feature-sub { display: block; font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.ma-feature.is-no .ma-feature-label { color: var(--color-text-neutral); }
+.ma-l-short { display: none; }
+
+.ma-feature-value { font-size: 14px; font-weight: 700; white-space: nowrap; }
+.ma-feature.is-yes  .ma-feature-value { color: var(--color-text-success); }
+.ma-feature.is-no   .ma-feature-value { color: var(--color-text-neutral); }
+.ma-feature.is-auto .ma-feature-value { color: var(--color-text-warning); }
+
+/* "i" icon + info text. Opens on hover, keyboard focus and tap. */
+.ma-info { position: relative; display: inline-flex; flex: none; }
+.ma-info-btn {
+  width: 24px; height: 24px; display: grid; place-items: center;
+  background: none; border: 0; border-radius: var(--radius-full);
+  color: var(--color-icon-link); cursor: help;
+}
+.ma-info-btn svg { width: 18px; height: 18px; }
+.ma-info-btn:hover { background: var(--color-links-subtle); }
+.ma-info-btn:focus-visible { box-shadow: var(--focus-ring); }
+.ma-tip {
+  position: absolute; z-index: 20; bottom: calc(100% + 8px); left: 50%;
+  width: 240px; transform: translateX(-50%);
+  padding: var(--space-12);
+  background: var(--color-text-primary); color: var(--color-text-inverse);
+  border-radius: var(--radius-6);
+  font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left; white-space: normal;
+  box-shadow: 0 8px 24px rgba(16, 40, 61, .22);
+  opacity: 0; display: none; pointer-events: none;
+  /* display:none while closed, so a hidden tip can't make a phone page scroll sideways */
+  transition: opacity .15s ease-in-out, display .15s allow-discrete;
+}
+@starting-style { .ma-info:hover .ma-tip, .ma-info-btn:focus-visible + .ma-tip, .ma-info.is-open .ma-tip { opacity: 0; } }
+/* First line: what this means at the selected facility. Then the general explanation. */
+.ma-tip strong { display: block; margin-bottom: var(--space-4); font-size: 13px; font-weight: 600; }
+.ma-tip::after {
+  content: ""; position: absolute; top: 100%; left: 50%; margin-left: -6px;
+  border: 6px solid transparent; border-top-color: var(--color-text-primary);
+}
+.ma-info:hover .ma-tip, .ma-info-btn:focus-visible + .ma-tip, .ma-info.is-open .ma-tip { opacity: 1; display: block; }
+.ma-info.tip-right .ma-tip { left: auto; right: -8px; transform: none; }
+.ma-info.tip-right .ma-tip::after { left: auto; right: 14px; margin-left: 0; }
+.ma-info.tip-left .ma-tip { left: -8px; transform: none; }
+.ma-info.tip-left .ma-tip::after { left: 14px; margin-left: 0; }
+
+/* ─── Guide layout A (default): a calm panel beside the address ────────
+   No row lines, no leading icons, no description text. Each feature is a
+   label with its "i" icon, and the answer sits in a soft pill on the right. */
+/* The address gets the room; the guide keeps just enough for one-line labels. */
+/* Address first (Igor 12-10): the address keeps 360px and takes any extra room.
+   The guide is 264px (its longest line) with a 64px gap, gives up width first (down to 220px,
+   labels may wrap), and once even that does not fit it drops under the address.
+   Measured on the panel itself, so it follows the real space, not the window. */
+.ma-detail[data-guide="a"] {
+  container-type: inline-size;
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-24) var(--space-64);
+}
+.ma-detail[data-guide="a"] .ma-head { flex: 0 0 100%; min-width: 0; }
+.ma-detail[data-guide="a"] .ma-addr { flex: 1 1 0; min-width: 0; }
+.ma-detail[data-guide="a"] .ma-guide { flex: 0 0 264px; }
+@container (max-width: 687px) {
+  .ma-detail[data-guide="a"] .ma-guide { flex-basis: calc(100% - 424px); }
+}
+/* Narrow panel: the See Location button keeps only its arrow, so the country
+   name keeps its room (as Shop & Ship does below xl). */
+@container (max-width: 400px) {
+  .ma-detail[data-guide="a"] .ma-btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ma-detail[data-guide="a"] .ma-head-link .ma-btn { width: 32px; padding: 0; }
+}
+@container (max-width: 643px) {
+  .ma-detail[data-guide="a"] .ma-addr,
+  .ma-detail[data-guide="a"] .ma-guide { flex-basis: 100%; }
+}
+/* No panel background (Igor 12-10): the checklist sits straight on the card,
+   its title level with "Copy full address". */
+.ma-detail[data-guide="a"] .ma-guide {
+  align-self: start;
+  padding: var(--space-16) 0 0;
+}
+.ma-detail[data-guide="a"] .ma-guide .ma-panel-title { margin-bottom: var(--space-20); }
+.ma-detail[data-guide="a"] .ma-features { border: 0; display: flex; flex-direction: column; gap: var(--space-12); }
+.ma-detail[data-guide="a"] .ma-feature {
+  grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--space-8);
+  padding: 0; border: 0;
+}
+.ma-detail[data-guide="a"] .ma-feature-state { display: none; }
+/* Label and pill share the first line; the description runs full width under them. */
+.ma-detail[data-guide="a"] .ma-feature-text { display: contents; }
+.ma-detail[data-guide="a"] .ma-feature-name { grid-column: 1; grid-row: 1; display: block; font-size: 13.5px; font-weight: 600; line-height: 24px; }
+.ma-detail[data-guide="a"] .ma-feature-name { padding-right: var(--space-24); }
+.ma-detail[data-guide="a"] .ma-info { vertical-align: middle; width: 0; margin: -2px 0 0 0; }
+.ma-detail[data-guide="a"] .ma-info-btn { flex: none; }
+/* No description line: the label and its answer only. The "i" icon carries the explanation. */
+.ma-detail[data-guide="a"] .ma-feature-sub { display: none; }
+.ma-detail[data-guide="a"] .ma-feature { row-gap: 0; }
+.ma-detail[data-guide="a"] .ma-feature-value {
+  grid-column: 2; grid-row: 1;
+  margin-top: 1px; padding: 3px var(--space-12);
+  font-size: 12px; font-weight: 600; line-height: 16px;
+  border-radius: var(--radius-full);
+}
+.ma-detail[data-guide="a"] .ma-feature.is-yes  .ma-feature-value { background: var(--color-feedback-success-bg); color: var(--color-text-success); }
+.ma-detail[data-guide="a"] .ma-feature.is-no   .ma-feature-value { background: var(--color-bg-page); color: var(--color-text-neutral); box-shadow: inset 0 0 0 1px var(--color-border-default); }
+.ma-detail[data-guide="a"] .ma-feature.is-auto .ma-feature-value { background: var(--color-feedback-warning-bg); color: var(--color-text-warning); }
+/* Flexible / Automatic is a mode, not a good-or-bad status: one neutral pill for both. */
+.ma-detail[data-guide="a"] .ma-feature.is-mode .ma-feature-value { background: var(--color-links-subtle); color: var(--color-links-hover); }
+.ma-detail[data-guide="a"] .ma-info-btn { color: var(--color-text-secondary); }
+.ma-detail[data-guide="a"] .ma-info-btn:hover,
+.ma-detail[data-guide="a"] .ma-info-btn:focus-visible,
+.ma-detail[data-guide="a"] .ma-info.is-open .ma-info-btn { color: var(--color-icon-link); }
+.ma-detail[data-guide="a"] .ma-info-btn svg { width: 16px; height: 16px; }
+
+/* Layout A = checklist (option G, picked by Igor 12-10): a green check where the
+   feature is available, a disabled "no" sign and disabled text where it is not. No pills. */
+.ma-feature-ck, .ma-l-ck { display: none; }
+.ma-detail[data-guide="a"] .ma-l-full, .ma-detail[data-guide="a"] .ma-l-short { display: none; }
+.ma-detail[data-guide="a"] .ma-l-ck { display: inline; }
+.ma-detail[data-guide="a"] .ma-feature { grid-template-columns: 16px minmax(0, 1fr); column-gap: var(--space-8); }
+.ma-detail[data-guide="a"] .ma-feature-ck { grid-column: 1; grid-row: 1; display: grid; place-items: center; width: 16px; height: 24px; }
+.ma-detail[data-guide="a"] .ma-feature-ck svg { width: 18px; height: 18px; }
+.ma-detail[data-guide="a"] .ma-feature.is-can  .ma-feature-ck { color: var(--color-feedback-success); }
+/* Not offered here: the design system's disabled colours, a "no" sign
+   (circle with a slash) and a lighter weight (Igor 12-10). */
+.ma-detail[data-guide="a"] .ma-feature.is-cant .ma-feature-ck { color: var(--color-icon-disabled); }
+.ma-detail[data-guide="a"] .ma-feature.is-cant .ma-feature-ck svg { width: 16px; height: 16px; }
+.ma-detail[data-guide="a"] .ma-feature-name { grid-column: 2; font-weight: 500; }
+.ma-detail[data-guide="a"] .ma-feature.is-cant .ma-feature-name, .ma-detail[data-guide="a"] .ma-feature.is-cant .ma-feature-label, .ma-detail[data-guide="a"] .ma-feature.is-cant .ma-l-ck { color: var(--color-text-neutral); font-weight: 400; }
+.ma-detail[data-guide="a"] .ma-feature.is-cant .ma-info-btn { color: var(--color-icon-disabled); }
+.ma-detail[data-guide="a"] .ma-feature-value { display: none; }
+/* Tighter "i": cancel most of the space before it (Igor 12-10). */
+.ma-detail[data-guide="a"] .ma-info { margin-left: -3px; }
+
+/* ─── Guide option B: feature icons instead of checks (Igor 12-10) ──────
+   Same place and rows as A (beside the address). Each feature shows its own
+   line icon, no circle; unavailable ones go to the disabled grey with a small
+   "no" sign on the icon's corner. Short names keep every row to one line. */
+.ma-feature-ico, .ma-l-ico { display: none; }
+.ma-detail[data-guide][data-markers="b"] .ma-feature-ck, .ma-detail[data-guide][data-markers="b"] .ma-l-ck { display: none; }
+.ma-detail[data-guide][data-markers="b"] .ma-l-ico { display: inline; }
+.ma-detail[data-guide][data-markers="b"] .ma-feature-ico {
+  position: relative; display: grid; place-items: center; width: 28px; height: 28px;
+}
+.ma-detail[data-guide][data-markers="b"] .ma-feature-ico > img { width: 20px; height: 20px; display: block; }
+.ma-detail[data-guide][data-markers="b"] .ma-feature { grid-template-columns: 20px minmax(0, 1fr) !important; column-gap: var(--space-12) !important; align-items: center; }
+.ma-detail[data-guide][data-markers="b"] .ma-features { gap: var(--space-12); }
+/* not at this facility: the two-tone icon goes grey and faint, with the "no" sign */
+.ma-detail[data-guide][data-markers="b"] .ma-feature.is-cant .ma-feature-ico > img { filter: grayscale(1); opacity: .45; }
+
+/* ─── Guide layout B: tiles under the address ───────────────────────── */
+/* (old tiles layout: no longer reachable since 12-10, kept for reference) */
+.ma-detail[data-guide="b"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "guide" "addr";
+}
+.ma-detail[data-guide="b"] .ma-features { border: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-12); }
+.ma-detail[data-guide="b"] .ma-feature {
+  grid-template-columns: 1fr; align-content: start; justify-items: start; gap: var(--space-8);
+  padding: var(--space-16);
+  border: 1px solid var(--color-border-default); border-radius: var(--radius-12);
+}
+.ma-detail[data-guide="b"] .ma-feature.is-yes  { background: var(--color-bg-page); }
+.ma-detail[data-guide="b"] .ma-feature.is-no   { background: var(--color-bg-subtle); }
+.ma-detail[data-guide="b"] .ma-feature.is-auto { background: var(--color-feedback-warning-bg); border-color: var(--color-feedback-warning-border); }
+.ma-detail[data-guide="b"] .ma-feature-value { order: 2; font-size: 18px; }
+.ma-detail[data-guide="b"] .ma-feature-text { order: 3; }
+.ma-detail[data-guide="b"] .ma-feature { position: relative; }
+.ma-detail[data-guide="b"] .ma-feature-name { font-size: 13px; }
+.ma-detail[data-guide="b"] .ma-l-full, .ma-detail[data-guide="c"] .ma-l-full { display: none; }
+.ma-detail[data-guide="b"] .ma-l-short, .ma-detail[data-guide="c"] .ma-l-short { display: inline; }
+.ma-detail[data-guide="b"] .ma-info { position: absolute; top: var(--space-12); right: var(--space-12); }
+.ma-detail[data-guide="b"] .ma-info .ma-tip { left: auto; right: -8px; transform: none; }
+.ma-detail[data-guide="b"] .ma-info .ma-tip::after { left: auto; right: 14px; margin-left: 0; }
+.ma-detail[data-guide="b"] .ma-feature:first-child .ma-info .ma-tip { right: auto; left: -150px; }
+.ma-detail[data-guide="b"] .ma-feature:first-child .ma-info .ma-tip::after { right: auto; left: 156px; }
+.ma-detail[data-guide="b"] .ma-feature-sub { display: none; }
+.ma-detail[data-guide="b"] .ma-addr { max-width: 560px; }
+
+/* ─── Guide layout C: chips under the facility name ─────────────────── */
+.ma-detail[data-guide="c"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "guide" "addr";
+}
+.ma-detail[data-guide="c"] .ma-guide .ma-panel-title { display: none; }
+.ma-detail[data-guide="c"] .ma-features { border: 0; display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.ma-detail[data-guide="c"] .ma-feature {
+  display: inline-flex; gap: var(--space-8);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-8);
+  border: 1px solid var(--color-border-default); border-radius: var(--radius-full);
+}
+.ma-detail[data-guide="c"] .ma-feature.is-no   { background: var(--color-bg-subtle); }
+.ma-detail[data-guide="c"] .ma-feature.is-auto { background: var(--color-feedback-warning-bg); border-color: var(--color-feedback-warning-border); }
+.ma-detail[data-guide="c"] .ma-feature-state,
+.ma-detail[data-guide="c"] .ma-feature-state svg { width: 18px; height: 18px; }
+.ma-detail[data-guide="c"] .ma-feature-name { font-size: 13px; }
+.ma-detail[data-guide="c"] .ma-feature-sub { display: none; }
+.ma-detail[data-guide="c"] .ma-feature-value { order: 2; font-size: 13px; }
+.ma-detail[data-guide="c"] .ma-feature-text { order: 3; }
+.ma-detail[data-guide="c"] .ma-feature-label::before { content: "· "; color: var(--color-text-secondary); }
+.ma-detail[data-guide="c"] .ma-addr { max-width: 560px; }
+
+.has-proto-switch .main { padding-bottom: var(--space-96); }
+
+/* ─── Package statuses ──────────────────────────────────────────────────
+   One colour per status, from Design System tokens. --st is the status
+   colour, --st-on the text that sits on it (checked for contrast). */
+.is-ready   { --st: var(--green-500);  --st-on: var(--base-white); }
+.is-action  { --st: var(--red-500);    --st-on: var(--base-white); }
+.is-review  { --st: var(--yellow-600); --st-on: var(--navy-900); }
+.is-queue   { --st: var(--orange-600); --st-on: var(--navy-900); }
+.is-shipped { --st: var(--blue-500);   --st-on: var(--base-white); }
+
+.ma-dot { flex: none; display: inline-block; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--st); }
+.ma-dots { flex: none; display: inline-flex; align-items: center; padding-left: 4px; }
+.ma-dots .ma-dot { width: 12px; height: 12px; margin-left: -4px; border: 2px solid var(--color-bg-page); }
+.ma-row:hover .ma-dots .ma-dot { border-color: var(--color-bg-row-hover); }
+.ma-row.is-active .ma-dots .ma-dot { border-color: var(--color-bg-row-selected); }
+
+.ma-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ─── Stat tiles (pipeline body + All Addresses filter) ─────────────── */
+.ma-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-12); }
+.ma-tile {
+  position: relative; overflow: hidden; width: 100%;
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8);
+  padding: var(--space-16);
+  background: var(--color-bg-page); color: var(--color-text-primary);
+  border: 1px solid var(--color-border-default); border-radius: var(--radius-12);
+  font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+}
+.ma-tile::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--st); }
+.ma-tile:hover { background: var(--color-bg-row-hover); color: var(--color-text-primary); }
+.ma-tile:focus-visible { box-shadow: var(--focus-ring); }
+.ma-tile[aria-pressed="true"] { border-color: var(--st); box-shadow: inset 0 0 0 1px var(--st); background: color-mix(in srgb, var(--st) 8%, var(--color-bg-page)); }
+.ma-tile-label { display: inline-flex; align-items: center; gap: var(--space-8); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-secondary); }
+.ma-tile-num { font-size: 28px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
+
+/* ─── Package pipeline: one line of totals, expands into tiles ──────── */
+.ma-pipe {
+  container-type: inline-size;
+  background: var(--color-bg-page); color: var(--color-text-primary);
+  border: 1px solid var(--color-border-default); border-radius: var(--radius-12);
+}
+.ma-pipe-bar {
+  width: 100%; display: flex; align-items: center; gap: var(--space-16);
+  padding: var(--space-16) var(--space-24);
+  background: none; border: 0; border-radius: var(--radius-12);
+  font: inherit; text-align: left; color: inherit; cursor: pointer;
+}
+.ma-pipe-bar:hover { background: var(--color-bg-row-hover); }
+.ma-pipe-bar:focus-visible { box-shadow: var(--focus-ring); }
+.ma-pipe-title { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-8); }
+.ma-pipe-title strong { font-size: 16px; font-weight: 700; }
+.ma-pipe-title span { font-size: 13px; color: var(--color-text-secondary); }
+.ma-pipe-sum { margin-left: auto; display: flex; align-items: center; gap: var(--space-20); font-size: 14px; color: var(--color-text-secondary); }
+.ma-pipe-sum > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ma-pipe-sum b { font-weight: 700; color: var(--color-text-primary); font-variant-numeric: tabular-nums lining-nums; }
+.ma-pipe-chev { flex: none; display: grid; color: var(--color-text-secondary); transition: transform .3s ease-in-out; }
+.ma-pipe-chev svg { width: 20px; height: 20px; }
+.ma-pipe-sum + .ma-pipe-chev { margin-left: 0; }
+.ma-pipe.is-open .ma-pipe-chev { transform: rotate(180deg); }
+.ma-pipe.is-open .ma-pipe-sum { display: none; }
+.ma-pipe.is-open .ma-pipe-chev { margin-left: auto; }
+.ma-pipe-body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease-in-out, visibility 0s .3s; }
+.ma-pipe.is-open .ma-pipe-body { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .3s ease-in-out, visibility 0s; }
+.ma-pipe-body > div { overflow: hidden; min-height: 0; }
+.ma-pipe-body .ma-tiles { padding: var(--space-16) var(--space-24) var(--space-24); border-top: 1px solid var(--color-border-default); }
+@container (max-width: 940px) {
+  .ma-pipe-sum { display: none; }
+  .ma-pipe-chev { margin-left: auto; }
+  .ma-pipe-body .ma-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (max-width: 520px) {
+  .ma-pipe-body .ma-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ─── All Addresses: tiles filter + table ───────────────────────────── */
+.ma-panel {
+  background: var(--color-bg-page); color: var(--color-text-primary);
+  border: 1px solid var(--color-border-default); border-radius: var(--radius-12);
+  padding: var(--space-24);
+}
+.ma-toolbar { display: flex; align-items: center; gap: var(--space-16); flex-wrap: wrap; margin: var(--space-24) 0 var(--space-8); }
+.ma-toolbar .ma-search { flex: 1 1 240px; max-width: 320px; }
+.ma-toolbar-right { margin-left: auto; display: flex; align-items: center; gap: var(--space-16); flex-wrap: wrap; }
+.ma-count { font-size: 13px; color: var(--color-text-secondary); white-space: nowrap; }
+.ma-clear { background: none; border: 0; padding: var(--space-4); font: inherit; font-size: 13px; font-weight: 600; color: var(--color-links-default); cursor: pointer; border-radius: var(--radius-6); }
+.ma-clear:hover { color: var(--color-links-hover); text-decoration: underline; }
+.ma-clear:focus-visible { box-shadow: var(--focus-ring); }
+.ma-clear[hidden] { display: none; }
+.ma-select {
+  height: 44px; padding: 0 40px 0 var(--space-12);
+  font: inherit; font-size: 14px; color: var(--color-text-primary);
+  background: var(--color-bg-field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310283d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center / 18px no-repeat;
+  border: 1px solid var(--color-border-input); border-radius: var(--radius-6);
+  appearance: none; -webkit-appearance: none; outline: none; cursor: pointer;
+}
+.ma-select:hover { border-color: var(--color-border-input-hover); }
+.ma-select:focus-visible { border-color: var(--color-border-focus); box-shadow: var(--focus-ring); }
+
+.ma-table-wrap { position: relative; overflow-x: auto; max-width: 100%; min-width: 0; } /* relative: keeps hidden screen-reader labels inside the scroll box */
+.ma-table-wrap:focus-visible { box-shadow: var(--focus-ring); border-radius: var(--radius-6); }
+.ma-table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px; }
+.ma-table thead th {
+  padding: var(--space-12) var(--space-8);
+  font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-align: left; white-space: nowrap;
+  color: var(--color-text-eyebrow);
+  border-bottom: 1px solid var(--color-border-table);
+}
+.ma-table tbody td, .ma-table tbody th { padding: var(--space-12) var(--space-8); border-bottom: 1px solid var(--color-border-table); text-align: left; vertical-align: middle; font-weight: 400; }
+.ma-table tbody tr:hover { background: var(--color-bg-row-hover); }
+.ma-table .ma-t-fav, .ma-table .ma-t-act { width: 48px; }
+.ma-table .ma-fav { margin: 0; }
+.ma-t-loc { min-width: 220px; white-space: nowrap; }
+.ma-t-loc a { display: inline-flex; align-items: center; gap: var(--space-12); color: var(--color-text-primary); text-decoration: none; border-radius: var(--radius-6); vertical-align: middle; }
+.ma-t-loc a:hover .ma-row-name { color: var(--color-links-default); text-decoration: underline; }
+.ma-t-loc a:focus-visible { box-shadow: var(--focus-ring); }
+.ma-t-loc .ma-tag { margin-left: var(--space-8); vertical-align: middle; }
+.ma-badge {
+  display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px;
+  border-radius: var(--radius-full); background: var(--st); color: var(--st-on);
+  font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums lining-nums;
+}
+.ma-dash { color: var(--color-icon-disabled); }
+.ma-icon-btn { width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--radius-6); color: var(--color-text-secondary); }
+.ma-icon-btn svg { width: 20px; height: 20px; }
+.ma-icon-btn:hover { background: var(--color-links-subtle); color: var(--color-links-hover); }
+.ma-icon-btn:focus-visible { box-shadow: var(--focus-ring); }
+.ma-t-empty { padding: var(--space-48) var(--space-8) !important; text-align: center !important; color: var(--color-text-secondary); }
+
+/* ─── Prototype-only switcher (not part of the design) ──────────────── */
+.proto-switch {
+  position: fixed; right: var(--space-16); bottom: var(--space-16); z-index: 50;
+  display: flex; align-items: center; gap: var(--space-8);
+  padding: var(--space-8) var(--space-8) var(--space-8) var(--space-12);
+  background: var(--color-text-primary); color: var(--color-text-inverse);
+  border-radius: var(--radius-full); font-size: 12px; font-weight: 600;
+  box-shadow: 0 8px 24px rgba(16, 40, 61, .22);
+}
+.proto-switch button {
+  height: 28px; padding: 0 var(--space-12);
+  font: inherit; color: inherit; background: none;
+  border: 1px solid rgba(255, 255, 255, .35); border-radius: var(--radius-full);
+}
+.proto-switch button[aria-pressed="true"] { background: var(--color-bg-page); color: var(--color-text-primary); border-color: var(--color-bg-page); }
+.proto-switch button:focus-visible { box-shadow: var(--focus-ring); }
+
+/* ─── Responsive ────────────────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .ma-detail { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "guide" "addr"; }
+  .ma-detail[data-guide="b"] .ma-features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .ma-card, .ma-card:has(.ma-card-head) { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; padding: var(--space-16); }
+  .ma-list { contain: none; display: block; }
+  .ma-list > .ma-scroll { max-height: 220px; }
+  .ma-detail { padding: var(--space-16); }
+  .ma-line { grid-template-columns: 84px minmax(0, 1fr) auto; }
+  .ma-line-copy { opacity: 1; }
+  .ma-addr { padding: var(--space-8) var(--space-12); }
+  .ma-detail[data-guide="b"] .ma-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ma-tip { width: 200px; }
+  .ma-panel { padding: var(--space-16); }
+  .ma-panel > .ma-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ma-toolbar .ma-search { max-width: none; flex-basis: 100%; }
+  .ma-toolbar-right { margin-left: 0; width: 100%; justify-content: space-between; }
+  .ma-pipe-bar { padding: var(--space-16); }
+  .ma-pipe-body .ma-tiles { padding: var(--space-16); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ma-tip, .ma-head-link .ma-btn svg, .ma-pipe-chev, .ma-pipe-body, .ma-pipe.is-open .ma-pipe-body { transition: none; }
+}
+
+
+/* Option C (Igor 12-10, from his sketch): big feature icons in a grid, each with a
+   small check / cross badge on its top-left corner, the name and "i" underneath. */
+.ma-feature-badge { display: none; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-ck, .ma-detail[data-guide][data-markers="c"] .ma-l-ck { display: none; }
+.ma-detail[data-guide][data-markers="c"] .ma-l-ico { display: inline; }
+.ma-detail[data-guide][data-markers="c"] .ma-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-20, 20px) var(--space-16); align-items: start; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature { display: flex !important; flex-direction: column; align-items: flex-start; gap: var(--space-8); padding: 0; border: 0; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-ico { position: relative; display: block; width: 44px; height: 44px; margin: 6px 0 0 6px; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-ico > img { width: 44px; height: 44px; display: block; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-badge {
+  position: absolute; left: -7px; top: -7px; display: grid; place-items: center;
+  width: 20px; height: 20px; border-radius: 50%; color: #fff;
+  background: var(--color-text-success, #1e8a4c); box-shadow: 0 0 0 2px var(--color-bg-page, #fff);
+}
+.ma-detail[data-guide][data-markers="c"] .ma-feature-badge svg { width: 12px; height: 12px; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature.is-cant .ma-feature-badge { background: var(--color-icon-disabled); }
+.ma-detail[data-guide][data-markers="c"] .ma-feature.is-cant .ma-feature-ico > img { filter: grayscale(1); opacity: .45; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-name { font-size: 13px; line-height: 1.35; }
+/* Option C, tidied (Igor 12-10): dark icons, 28px, equal rows, centred,
+   the odd last item centred across both columns, "i" kept with the last word. */
+.ma-detail[data-guide][data-markers="c"] .ma-features { gap: var(--space-12) var(--space-12); align-items: start; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature { justify-content: flex-start; align-items: center; text-align: center; gap: var(--space-8); padding: var(--space-8) 0; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-ico { width: 28px; height: 28px; margin: 4px 0 0; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-ico > img { width: 28px; height: 28px; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-badge { width: 14px; height: 14px; left: -9px; top: -6px; box-shadow: 0 0 0 2px var(--color-bg-page, #fff); }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-badge svg { width: 9px; height: 9px; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature.is-cant .ma-feature-ico > img { filter: none; opacity: .35; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-text { display: block; width: 100%; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-name { display: block; white-space: normal; font-size: 13px; line-height: 1.35; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-label, .ma-detail[data-guide][data-markers="c"] .ma-l-ico { display: inline; }
+.ma-detail[data-guide][data-markers="c"] .ma-info { display: inline-block; vertical-align: -2px; white-space: nowrap; }
+/* Option C badge (Igor 12-10): brand blue, bolder check */
+.ma-detail[data-guide][data-markers="c"] .ma-feature-badge { width: 16px; height: 16px; left: -9px; top: -7px; background: var(--blue-500, #0C71C9); }
+.ma-detail[data-guide][data-markers="c"] .ma-feature.is-cant .ma-feature-badge { background: var(--color-icon-disabled); }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-badge svg { width: 11px; height: 11px; stroke-width: 3.6; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-badge svg * { stroke-width: 3.6; }
+
+/* Option D (Igor 12-10, spec-sheet rows): divider lines between rows, small dark
+   icon above the name on the left, check or "not here" mark on the right. */
+.ma-detail[data-guide][data-markers="d"] .ma-features { gap: 0; border-top: 1px solid var(--color-border-default); }
+.ma-detail[data-guide][data-markers="d"] .ma-feature {
+  display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important;
+  grid-template-areas: "ico ck" "text ck"; row-gap: var(--space-8); column-gap: var(--space-16) !important;
+  align-items: center; padding: var(--space-16) 0; border-bottom: 1px solid var(--color-border-default);
+}
+.ma-detail[data-guide][data-markers="d"] .ma-feature-state,
+.ma-detail[data-guide][data-markers="d"] .ma-feature-value,
+.ma-detail[data-guide][data-markers="d"] .ma-feature-sub,
+.ma-detail[data-guide][data-markers="d"] .ma-feature-badge,
+.ma-detail[data-guide][data-markers="d"] .ma-l-ck { display: none !important; }
+.ma-detail[data-guide][data-markers="d"] .ma-l-ico { display: inline; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-ico { grid-area: ico; display: block; width: 20px; height: 20px; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-ico > img { width: 20px; height: 20px; display: block; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-text { grid-area: text; display: block !important; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-ck { grid-area: ck; display: grid !important; place-items: center; color: var(--blue-500, #0C71C9); }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-ck svg { width: 20px; height: 20px; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature.is-cant .ma-feature-ck { color: var(--color-icon-disabled); }
+.ma-detail[data-guide][data-markers="d"] .ma-feature.is-cant .ma-feature-ico > img { opacity: .35; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature.is-cant .ma-l-ico { color: var(--color-text-neutral); font-weight: 400; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature.is-can .ma-feature-ck { color: var(--blue-500, #0C71C9) !important; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature .ma-feature-ck svg { width: 20px !important; height: 20px !important; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature.is-can .ma-feature-ck svg, .ma-detail[data-guide][data-markers="d"] .ma-feature.is-can .ma-feature-ck svg * { stroke-width: 3; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature .ma-feature-ck { width: 22px !important; min-width: 22px; height: 22px; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature .ma-feature-ck svg { width: 22px !important; height: 22px !important; max-width: none; flex: none; }
+
+/* Option E (Igor 12-10): soft tiles, dark icon, a short sentence as the title,
+   and the status underneath: Active / Not active. */
+.ma-l-tile, .ma-feature-status { display: none; }
+.ma-detail[data-guide][data-markers="e"] .ma-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+.ma-detail[data-guide][data-markers="e"] .ma-feature {
+  display: flex !important; flex-direction: column; align-items: flex-start; gap: var(--space-12);
+  padding: var(--space-12) var(--space-12) var(--space-16); border: 0; border-radius: 14px; background: var(--color-bg-subtle);
+}
+.ma-detail[data-guide][data-markers="e"] .ma-feature:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.ma-detail[data-guide][data-markers="e"] .ma-feature-state,
+.ma-detail[data-guide][data-markers="e"] .ma-feature-value,
+.ma-detail[data-guide][data-markers="e"] .ma-feature-sub,
+.ma-detail[data-guide][data-markers="e"] .ma-feature-badge,
+.ma-detail[data-guide][data-markers="e"] .ma-feature-ck,
+.ma-detail[data-guide][data-markers="e"] .ma-l-ck { display: none !important; }
+.ma-detail[data-guide][data-markers="e"] .ma-l-tile { display: inline; }
+.ma-detail[data-guide][data-markers="e"] .ma-feature-ico { display: block; width: 20px; height: 20px; }
+.ma-detail[data-guide][data-markers="e"] .ma-feature-ico > img { width: 20px; height: 20px; display: block; }
+.ma-detail[data-guide][data-markers="e"] .ma-feature-text { display: flex !important; flex-direction: column; gap: var(--space-8); }
+.ma-detail[data-guide][data-markers="e"] .ma-feature-name { display: block; font-size: 13px; line-height: 1.3; font-weight: 600; color: var(--color-text-default, #10283d); }
+.ma-detail[data-guide][data-markers="e"] .ma-feature-label { display: inline; }
+.ma-detail[data-guide][data-markers="e"] .ma-info { display: inline; white-space: nowrap; }
+.ma-detail[data-guide][data-markers="e"] .ma-info-btn { vertical-align: -2px; }
+.ma-detail[data-guide][data-markers="e"] .ma-feature-status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--blue-500, #0C71C9); }
+.ma-detail[data-guide][data-markers="e"] .ma-feature-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ma-detail[data-guide][data-markers="e"] .ma-feature.is-cant .ma-feature-status { color: var(--color-text-neutral); }
+.ma-detail[data-guide][data-markers="e"] .ma-feature.is-cant .ma-feature-ico > img { opacity: .35; }
+.ma-detail[data-guide][data-markers="e"] .ma-feature.is-cant .ma-feature-name { color: var(--color-text-neutral); font-weight: 500; }
+/* Option E: the "i" sits in the tile's top-right corner, so it never wraps alone */
+.ma-detail[data-guide][data-markers="e"] .ma-feature { position: relative; }
+.ma-detail[data-guide][data-markers="e"] .ma-feature .ma-info { position: absolute; top: 10px; right: 10px; display: block; }
+.ma-detail[data-guide][data-markers="e"] .ma-feature-name { padding-right: 4px; }
+/* Option D v2 (Igor 12-10): icon and title on one row, status underneath, check on the right */
+.ma-detail[data-guide][data-markers="d"] .ma-feature { grid-template-columns: 20px minmax(0, 1fr) auto !important; grid-template-areas: "ico text ck"; column-gap: var(--space-12) !important; row-gap: 0; align-items: start; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-ico { margin-top: 1px; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature .ma-feature-ck { align-self: center; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-text { display: flex !important; flex-direction: column; gap: 4px; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-status { display: block; font-size: 12px; line-height: 1.3; color: var(--blue-500, #0C71C9); font-weight: 500; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature.is-cant .ma-feature-status { color: var(--color-text-neutral); font-weight: 400; }
+/* Option E (Igor 12-10): tighter gap, wider tiles panel; green Active, red Not active */
+.ma-detail[data-guide="a"][data-markers="e"] { column-gap: var(--space-32, 32px); }
+.ma-detail[data-guide="a"][data-markers="e"] .ma-guide { flex: 0 1 360px; min-width: 300px; }
+@container (max-width: 687px) {
+  .ma-detail[data-guide="a"][data-markers="e"] .ma-guide { flex-basis: 100%; min-width: 0; }
+  .ma-detail[data-guide="a"][data-markers="e"] .ma-addr { flex-basis: 100%; }
+}
+.ma-detail[data-guide][data-markers="e"] .ma-feature-status { color: var(--color-text-success, #157633); }
+.ma-detail[data-guide][data-markers="e"] .ma-feature.is-cant .ma-feature-status { color: var(--color-text-danger, #a3161d); }
+
+/* Option F (Igor 12-10, reference list): divided rows; black icon + bold title,
+   status on the right (green Active / red Not active), a grey description below. */
+.ma-detail[data-guide="a"][data-markers="f"] { column-gap: var(--space-32, 32px); }
+.ma-detail[data-guide="a"][data-markers="f"] .ma-guide { flex: 0 1 360px; min-width: 300px; }
+@container (max-width: 687px) {
+  .ma-detail[data-guide="a"][data-markers="f"] .ma-guide { flex-basis: 100%; min-width: 0; }
+  .ma-detail[data-guide="a"][data-markers="f"] .ma-addr { flex-basis: 100%; }
+}
+.ma-detail[data-guide][data-markers="f"] .ma-features { gap: 0; border-top: 1px solid var(--color-border-default); }
+.ma-detail[data-guide][data-markers="f"] .ma-feature {
+  display: grid !important; grid-template-columns: 20px minmax(0, 1fr) auto !important;
+  grid-template-areas: "ico name status" "sub sub sub"; column-gap: var(--space-12) !important; row-gap: 6px;
+  align-items: center; padding: var(--space-16) 0; border: 0; border-bottom: 1px solid var(--color-border-default); background: none;
+}
+.ma-detail[data-guide][data-markers="f"] .ma-feature-state,
+.ma-detail[data-guide][data-markers="f"] .ma-feature-value,
+.ma-detail[data-guide][data-markers="f"] .ma-feature-badge,
+.ma-detail[data-guide][data-markers="f"] .ma-feature-ck,
+.ma-detail[data-guide][data-markers="f"] .ma-l-ck { display: none !important; }
+.ma-detail[data-guide][data-markers="f"] .ma-l-tile { display: inline; }
+.ma-detail[data-guide][data-markers="f"] .ma-feature-ico { grid-area: ico; display: block; width: 20px; height: 20px; }
+.ma-detail[data-guide][data-markers="f"] .ma-feature-ico > img { width: 20px; height: 20px; display: block; }
+.ma-detail[data-guide][data-markers="f"] .ma-feature-text { display: contents !important; }
+.ma-detail[data-guide][data-markers="f"] .ma-feature-name { grid-area: name; display: block; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--color-text-default, #10283d); }
+.ma-detail[data-guide][data-markers="f"] .ma-feature-label { display: inline; }
+.ma-detail[data-guide][data-markers="f"] .ma-info { display: inline-block; vertical-align: -3px; white-space: nowrap; margin-left: 2px; }
+
+.ma-detail[data-guide][data-markers="f"] .ma-feature-sub { grid-area: sub; display: block !important; font-size: 13px; line-height: 1.4; color: var(--color-text-neutral); }
+.ma-detail[data-guide][data-markers="f"] .ma-feature-status { grid-area: status; display: block; justify-self: end; white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--color-text-success, #157633); }
+.ma-detail[data-guide][data-markers="f"] .ma-feature.is-cant .ma-feature-status { color: var(--color-text-danger, #a3161d); }
+.ma-detail[data-guide][data-markers="f"] .ma-feature.is-cant .ma-feature-ico > img { opacity: .35; }
+.ma-detail[data-guide][data-markers="f"] .ma-feature.is-cant .ma-feature-name { color: var(--color-text-neutral); font-weight: 500; }
+/* Option E (Igor 12-10): "i" tucked into the tile corner, muted until hovered;
+   unavailable tiles look the same as the rest: only the status line changes. */
+.ma-detail[data-guide][data-markers="e"] .ma-feature .ma-info { top: 8px; right: 8px; line-height: 0; }
+.ma-detail[data-guide][data-markers="e"] .ma-feature .ma-info-btn { opacity: .45; transition: opacity .15s ease; }
+.ma-detail[data-guide][data-markers="e"] .ma-feature .ma-info-btn:hover,
+.ma-detail[data-guide][data-markers="e"] .ma-feature .ma-info-btn:focus-visible,
+.ma-detail[data-guide][data-markers="e"] .ma-feature .ma-info-btn[aria-expanded="true"] { opacity: 1; }
+.ma-detail[data-guide][data-markers="e"] .ma-feature.is-cant .ma-feature-ico > img { opacity: 1; filter: none; }
+.ma-detail[data-guide][data-markers="e"] .ma-feature.is-cant .ma-feature-name,
+.ma-detail[data-guide][data-markers="e"] .ma-feature.is-cant .ma-feature-label,
+.ma-detail[data-guide][data-markers="e"] .ma-feature.is-cant .ma-l-tile { color: var(--color-text-default, #10283d); font-weight: 600; }
+.ma-detail[data-guide][data-markers="e"] .ma-feature.is-cant .ma-info-btn { color: inherit; }
+.ma-detail[data-guide][data-markers="e"] .ma-feature .ma-info { width: 24px; height: 24px; top: 6px; right: 6px; }
+/* Option C badges (Igor 12-10): green check, red cross */
+.ma-detail[data-guide][data-markers="c"] .ma-feature-badge { background: var(--green-500, #1e8a4c); }
+.ma-detail[data-guide][data-markers="c"] .ma-feature.is-cant .ma-feature-badge { background: var(--red-500, #d13138); }
+/* Option C (Igor 12-10): the "i" hangs off the end of the title without pushing it,
+   so every title stays truly centred; the panel gets more room from the address. */
+.ma-detail[data-guide="a"][data-markers="c"] { column-gap: var(--space-32, 32px); }
+.ma-detail[data-guide="a"][data-markers="c"] .ma-guide { flex: 0 1 360px; min-width: 300px; }
+@container (max-width: 687px) {
+  .ma-detail[data-guide="a"][data-markers="c"] .ma-guide { flex-basis: 100%; min-width: 0; }
+  .ma-detail[data-guide="a"][data-markers="c"] .ma-addr { flex-basis: 100%; }
+}
+.ma-detail[data-guide][data-markers="c"] .ma-feature-text { display: flex !important; justify-content: center; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-name { display: inline-block; position: relative; max-width: calc(100% - 40px); }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-name .ma-info { position: absolute; left: 100%; top: 50%; margin: -12px 0 0 2px; width: 24px; height: 24px; vertical-align: 0; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-name { font-size: 0; padding: 0; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-label { font-size: 13px; line-height: 1.35; }
+/* Option D v3 (Igor 12-10): bigger icon spanning title + status, every row styled the same,
+   green check / Active, red "no" sign / Not active, no line under the last row. */
+.ma-detail[data-guide][data-markers="d"] .ma-feature { grid-template-columns: 36px minmax(0, 1fr) auto !important; align-items: center; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature:last-child { border-bottom: 0; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-ico { width: 36px; height: 36px; margin-top: 0; align-self: center; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-ico > img { width: 36px; height: 36px; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature.is-cant .ma-feature-ico > img { opacity: 1; filter: none; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature.is-cant .ma-l-ico,
+.ma-detail[data-guide][data-markers="d"] .ma-feature.is-cant .ma-feature-name { color: var(--color-text-default, #10283d); font-weight: 600; }
+.ma-detail[data-guide][data-markers="d"] .ma-l-ico { font-weight: 600; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-status { color: var(--color-text-success, #157633) !important; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature.is-cant .ma-feature-status { color: var(--color-text-danger, #a3161d) !important; font-weight: 500; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature.is-can .ma-feature-ck { color: var(--green-500, #18873d) !important; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature.is-cant .ma-feature-ck { color: var(--red-500, #d13138) !important; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature.is-cant .ma-info-btn { color: var(--color-icon-secondary, #667793); opacity: 1; }
+/* Option E: status always sits on the tile's bottom edge */
+.ma-detail[data-guide][data-markers="e"] .ma-features { align-items: stretch; }
+.ma-detail[data-guide][data-markers="e"] .ma-feature-text { flex: 1 1 auto; }
+.ma-detail[data-guide][data-markers="e"] .ma-feature-status { margin-top: auto; padding-top: var(--space-8); }
+/* Option F v2 (Igor 12-10): big icon spanning title + description, description sits under
+   the title, every row styled the same; only the status says Active / Not active. */
+.ma-detail[data-guide][data-markers="f"] .ma-feature { grid-template-columns: 36px minmax(0, 1fr) auto !important; grid-template-areas: "ico name status" "ico sub sub"; row-gap: 4px; column-gap: var(--space-12) !important; }
+.ma-detail[data-guide][data-markers="f"] .ma-feature:last-child { border-bottom: 0; }
+.ma-detail[data-guide][data-markers="f"] .ma-feature-ico { width: 36px; height: 36px; align-self: center; }
+.ma-detail[data-guide][data-markers="f"] .ma-feature-ico > img { width: 36px; height: 36px; }
+.ma-detail[data-guide][data-markers="f"] .ma-feature.is-cant .ma-feature-ico > img { opacity: 1; filter: none; }
+.ma-detail[data-guide][data-markers="f"] .ma-feature.is-cant .ma-feature-name,
+.ma-detail[data-guide][data-markers="f"] .ma-feature.is-cant .ma-l-tile { color: var(--color-text-default, #10283d); font-weight: 600; }
+.ma-detail[data-guide][data-markers="f"] .ma-feature.is-cant .ma-info-btn { color: var(--color-icon-secondary, #667793); opacity: 1; }
+.ma-detail[data-guide][data-markers="f"] .ma-feature.is-cant .ma-feature-sub { color: var(--color-text-neutral); }
+
+/* Option A2 (Igor 12-10): same as A1, but only what this facility offers is listed. */
+.ma-detail[data-guide][data-only="available"] .ma-feature.is-cant { display: none !important; }
+.ma-detail[data-guide][data-only="available"] .ma-features:not(:has(.is-can))::before {
+  content: "No extra services at this facility"; display: block; font-size: 13px; color: var(--color-text-neutral);
+}
+/* Option C v3 (Igor 12-10): bigger icons; unavailable features look the same,
+   only the red badge says so. */
+.ma-detail[data-guide][data-markers="c"] .ma-feature-ico { width: 40px; height: 40px; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-ico > img { width: 40px; height: 40px; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-badge { width: 18px; height: 18px; left: -9px; top: -8px; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-badge svg { width: 12px; height: 12px; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature.is-cant .ma-feature-ico > img { opacity: 1; filter: none; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature.is-cant .ma-feature-name,
+.ma-detail[data-guide][data-markers="c"] .ma-feature.is-cant .ma-feature-label,
+.ma-detail[data-guide][data-markers="c"] .ma-feature.is-cant .ma-l-ico { color: var(--color-text-default, #10283d); font-weight: 500; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature.is-cant .ma-info-btn { color: var(--color-icon-secondary, #667793); opacity: 1; }
+/* Option C: strict two-column grid, the odd last item stays in the left column */
+.ma-detail[data-guide][data-markers="c"] .ma-feature:last-child:nth-child(odd) { grid-column: auto; }
+/* Option D v4 (Igor 12-10): no dividers, title and status tight together, smaller icon */
+.ma-detail[data-guide][data-markers="d"] .ma-features { border-top: 0; gap: var(--space-16); }
+.ma-detail[data-guide][data-markers="d"] .ma-feature { border-bottom: 0 !important; padding: 0; grid-template-columns: 28px minmax(0, 1fr) auto !important; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-text { gap: 0; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-name { line-height: 1.3; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-status { line-height: 1.3; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-ico { width: 28px; height: 28px; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-ico > img { width: 28px; height: 28px; }
+/* Option D v5 (Igor 12-10): no status text, smaller icons, more space, everything centred in the row */
+.ma-detail[data-guide][data-markers="d"] .ma-feature-status { display: none !important; }
+.ma-detail[data-guide][data-markers="d"] .ma-features { gap: 20px !important; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature { grid-template-columns: 24px 1fr auto !important; align-items: center !important; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-ico,
+.ma-detail[data-guide][data-markers="d"] .ma-feature-ico img { width: 24px !important; height: 24px !important; align-self: center !important; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-text,
+.ma-detail[data-guide][data-markers="d"] .ma-feature-ck { align-self: center !important; }
+/* Option D: feature icons 15% smaller (24 → 20px) */
+.ma-detail[data-guide][data-markers="d"] .ma-feature { grid-template-columns: 20px 1fr auto !important; }
+.ma-detail[data-guide][data-markers="d"] .ma-feature-ico,
+.ma-detail[data-guide][data-markers="d"] .ma-feature-ico img { width: 20px !important; height: 20px !important; }
+/* Option F v3 (Igor 12-10): "i" closer to the title, subtitle closer to the title, no divider lines */
+.ma-detail[data-guide][data-markers="f"] .ma-feature { border: 0 !important; row-gap: 0 !important; padding: 10px 0 !important; }
+.ma-detail[data-guide][data-markers="f"] .ma-feature-name { gap: 2px !important; }
+.ma-detail[data-guide][data-markers="f"] .ma-info { margin-left: 0 !important; }
+.ma-detail[data-guide][data-markers="f"] .ma-info-btn { padding: 1px 2px !important; }
+.ma-detail[data-guide][data-markers="f"] .ma-feature-sub { margin-top: 1px !important; }
+.ma-detail[data-guide][data-markers="f"] .ma-features { border-top: 0 !important; }
+/* Option F v4 (Igor 12-10): more room between rows; "At this facility" sits on the same line as "Copy full address" */
+.ma-detail[data-guide][data-markers="f"] .ma-feature { padding: 14px 0 !important; }
+.ma-detail[data-guide][data-markers="f"] .ma-guide { padding-top: 9px !important; }
+.ma-detail[data-guide][data-markers="f"] .ma-guide .ma-panel-title { line-height: 40px !important; margin: 0 0 4px !important; }
+/* Option C v4 (Igor 12-10): no check/cross badge; "Active" / "Not active" as a subtitle under the name */
+.ma-detail[data-guide][data-markers="c"] .ma-feature-badge { display: none !important; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-status { display: block !important; margin-top: 2px; font-size: 12px; font-weight: 500; line-height: 1.4; text-align: center; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature.is-can .ma-feature-status { color: var(--color-text-success); }
+.ma-detail[data-guide][data-markers="c"] .ma-feature.is-cant .ma-feature-status { color: var(--color-text-danger); }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-text { flex-direction: column !important; align-items: center !important; }
+/* A1/A2 (Igor 12-10): check and "no" sign about 1px thicker on screen */
+.ma-detail[data-guide][data-markers="a"] .ma-feature.is-can .ma-feature-ck svg { stroke-width: 3.9px; }
+.ma-detail[data-guide][data-markers="a"] .ma-feature.is-cant .ma-feature-ck svg { stroke-width: 3.5px; }
+/* Option C v5 (Igor 12-10): three columns */
+.ma-detail[data-guide][data-markers="c"] .ma-features { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; column-gap: 8px !important; row-gap: 20px !important; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature { grid-column: auto !important; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-label { font-size: 12.5px !important; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-name { display: block !important; font-size: 12.5px !important; text-align: center; max-width: 100%; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-label { display: inline !important; }
+.ma-detail[data-guide][data-markers="c"] .ma-info { position: static !important; display: inline-block !important; vertical-align: -3px; margin-left: 2px !important; }
+.ma-detail[data-guide][data-markers="c"] .ma-info-btn { padding: 0 1px !important; }
+/* Option C, 3 columns: the "i" sits at the icon's top-right corner so names stay centred */
+.ma-detail[data-guide][data-markers="c"] .ma-feature { position: relative !important; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature-name,
+.ma-detail[data-guide][data-markers="c"] .ma-feature-text { position: static !important; }
+.ma-detail[data-guide][data-markers="c"] .ma-info { position: absolute !important; top: -4px !important; left: calc(50% + 16px) !important; margin: 0 !important; }
+/* Option C1/C2 (Igor 12-10): hover a feature → soft tile appears with its "i" in the corner; hover the "i" → info */
+.ma-detail[data-guide][data-markers="c"] .ma-features { column-gap: 4px !important; row-gap: 4px !important; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature { padding: 14px 6px 12px !important; border-radius: 12px; transition: background-color .15s ease; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature:hover,
+.ma-detail[data-guide][data-markers="c"] .ma-feature:focus-within { background: var(--color-bg-subtle, #F4F6F8); }
+.ma-detail[data-guide][data-markers="c"] .ma-info { top: 6px !important; right: 6px !important; left: auto !important; opacity: 0; transition: opacity .15s ease; }
+.ma-detail[data-guide][data-markers="c"] .ma-feature:hover .ma-info,
+.ma-detail[data-guide][data-markers="c"] .ma-feature:focus-within .ma-info { opacity: 1; }
+/* Touch screens have no hover: keep the "i" visible there */
+@media (hover: none) {
+  .ma-detail[data-guide][data-markers="c"] .ma-info { opacity: 1; }
+}
+/* C2: only available features show, so no "Active" line */
+.ma-detail[data-guide][data-markers="c"][data-only="available"] .ma-feature-status { display: none !important; }
+/* C1: "Not active" in bold */
+.ma-detail[data-guide][data-markers="c"] .ma-feature.is-cant .ma-feature-status { font-weight: 700 !important; }
+/* C1: "Active" and "Not active" share the same bold weight */
+.ma-detail[data-guide][data-markers="c"] .ma-feature .ma-feature-status { font-weight: 700 !important; }
+/* Touch + small screens (Igor 12-10): nothing important may live behind hover.
+   Applies on touch devices and on any window 900px or narrower (where the menu collapses). */
+@media (hover: none), (max-width: 900px) {
+  .ma-row .ma-fav:not(.is-fav) { opacity: .5; }                     /* empty star always tappable */
+  .ma-line .ma-line-copy { opacity: 1; }                              /* copy icon on every address line */
+  .ma-detail[data-guide][data-markers="c"] .ma-info { opacity: 1; }  /* C1/C2 "i" always shown */
+  .ma-detail[data-guide][data-markers="e"] .ma-feature .ma-info-btn { opacity: .7; }
+  .ma-tip { max-width: min(280px, calc(100vw - 32px)); }
+}
+/* Touch only: no sticky grey tile after a tap in C1/C2 */
+@media (hover: none) {
+  .ma-detail[data-guide][data-markers="c"] .ma-feature:hover { background: transparent; }
+}
+/* Pop-ups stay on screen: JS sets --tip-shift; the arrow moves back so it still points at the "i" */
+.ma-tip { translate: var(--tip-shift, 0px) 0; }
+.ma-tip::after { translate: calc(-1 * var(--tip-shift, 0px)) 0; }
+/* Option B count badges: number nudged 1px down to sit optically centred (Igor 12-10) */
+[data-status-style="b"] .ma-status b, [data-status-style="b"] .ma-pipe-sum b { padding-top: 1px; box-sizing: border-box; }
+/* Option F (Igor 12-10): show only what this facility offers; no Active / Not active */
+.ma-detail[data-guide][data-markers="f"] .ma-feature-status { display: none !important; }
+.ma-detail[data-guide][data-markers="f"] .ma-feature.is-cant { display: none !important; }
+.ma-detail[data-guide][data-markers="f"] .ma-features:not(:has(.is-can))::before { content: "No extra services at this facility"; display: block; padding: 14px 0; color: var(--color-text-neutral); font-size: 13px; }
+/* Address + "At this facility" sit ~20% further below the header/status line: 24px → 29px (Igor 12-10) */
+.ma-detail[data-guide] > .ma-addr, .ma-detail[data-guide] > .ma-guide { margin-top: 5px; }
+/* Status row 10px closer to the country title; address + facility stay where they were (Igor 12-10) */
+.ma-detail[data-guide] .ma-status { margin-top: 14px !important; }
+.ma-detail[data-guide] > .ma-addr, .ma-detail[data-guide] > .ma-guide { margin-top: 15px; }
+/* Switcher: labels never wrap; with many options the bar scrolls sideways instead (Igor 12-10) */
+.proto-switch { max-width: calc(100vw - 32px); overflow-x: auto; scrollbar-width: none; }
+.proto-switch::-webkit-scrollbar { display: none; }
+.proto-switch button, .proto-switch > span { white-space: nowrap; flex: none; padding: 0 10px; }
+.proto-switch > .proto-sep { padding: 0 !important; width: 1px; }

@@ -1,0 +1,344 @@
+{
+  "_note": "Prototype data. US values are from Karen (12-07 call). UK and Turkey are partly confirmed (see Trello #131). Every other origin and all info text are placeholders.",
+  "favorites": [
+    "us",
+    "gb"
+  ],
+  "features": [
+    {
+      "key": "consolidation",
+      "label": "Consolidation",
+      "type": "bool",
+      "sub": {
+        "yes": "Combine packages into one shipment",
+        "no": "Each package ships on its own"
+      },
+      "info": "Consolidation means we combine several packages into one box before shipping, which usually lowers your shipping cost."
+    },
+    {
+      "key": "trueprice",
+      "label": "TruePrice weight-only pricing",
+      "short": "TruePrice",
+      "type": "bool",
+      "sub": {
+        "yes": "Pay by actual weight, no dimensional fees",
+        "no": "Rates use weight and box size"
+      },
+      "info": "With TruePrice you pay for the actual weight of your shipment only. Box dimensions do not affect the rate."
+    },
+    {
+      "key": "schedule",
+      "label": "Shipping schedule",
+      "type": "schedule",
+      "sub": {
+        "flexible": "You decide when packages ship",
+        "automatic": "Packages ship as soon as they arrive"
+      },
+      "info": "Flexible: hold packages and send a ship request when you are ready. Automatic: every package ships out as soon as it is received, with no ship request."
+    },
+    {
+      "key": "carrier",
+      "label": "Carrier choice",
+      "type": "bool",
+      "sub": {
+        "yes": "Pick your carrier and delivery speed",
+        "no": "We select the carrier for you"
+      },
+      "info": "Where carrier choice is available you can compare carriers and delivery speeds for each shipment."
+    },
+    {
+      "key": "dangerous",
+      "label": "Dangerous goods shipping",
+      "short": "Dangerous goods",
+      "type": "bool",
+      "sub": {
+        "yes": "Perfume, batteries, nail polish and similar",
+        "no": "Restricted items cannot ship from here"
+      },
+      "info": "Dangerous goods are items such as perfume, aerosols, nail polish and lithium batteries that need special handling."
+    }
+  ],
+  "facilities": [
+    {
+      "code": "us",
+      "name": "United States",
+      "flag": "https://flagcdn.com/w80/us.png",
+      "tel": "+1 (941) 538-6941",
+      "a1": "4283 Express Lane",
+      "a2": "Suite 6340-104",
+      "city": "Sarasota",
+      "state": "FL",
+      "zip": "34249",
+      "status": "live",
+      "features": {
+        "consolidation": true,
+        "trueprice": true,
+        "schedule": "flexible",
+        "carrier": true,
+        "dangerous": true
+      },
+      "confirmed": true,
+      "packages": {
+        "ready": 5,
+        "action": 2,
+        "review": 1,
+        "queue": 2,
+        "shipped": 4
+      }
+    },
+    {
+      "code": "gb",
+      "name": "United Kingdom",
+      "flag": "https://flagcdn.com/w80/gb.png",
+      "tel": "+44 0175 321 0551",
+      "a1": "Unit 9, Skyport Drive",
+      "a2": "Suite 6340-104",
+      "city": "West Drayton",
+      "state": "Middx",
+      "zip": "UB7 0LB",
+      "status": "live",
+      "features": {
+        "consolidation": true,
+        "trueprice": false,
+        "schedule": "flexible",
+        "carrier": true,
+        "dangerous": true
+      },
+      "confirmed": false,
+      "packages": {
+        "ready": 2,
+        "action": 0,
+        "review": 1,
+        "queue": 1,
+        "shipped": 1
+      }
+    },
+    {
+      "code": "tr",
+      "name": "Turkey",
+      "flag": "https://flagcdn.com/w80/tr.png",
+      "tel": "+90 93840767",
+      "a1": "7492 Sunset Ave",
+      "a2": "Ste 5298-940",
+      "city": "Istanbul",
+      "state": "",
+      "zip": "13603",
+      "status": "new",
+      "features": {
+        "consolidation": false,
+        "trueprice": false,
+        "schedule": "automatic",
+        "carrier": false,
+        "dangerous": false
+      },
+      "confirmed": false,
+      "packages": {
+        "ready": 0,
+        "action": 1,
+        "review": 1,
+        "queue": 2,
+        "shipped": 3
+      }
+    },
+    {
+      "code": "de",
+      "name": "Germany",
+      "flag": "https://flagcdn.com/w80/de.png",
+      "tel": "+49 340901560",
+      "a1": "3755 Liberty Rd",
+      "a2": "Suite 1406-773",
+      "city": "Berlin",
+      "state": "",
+      "zip": "21414",
+      "status": "soon",
+      "features": {
+        "consolidation": true,
+        "trueprice": false,
+        "schedule": "flexible",
+        "carrier": true,
+        "dangerous": false
+      },
+      "confirmed": false
+    },
+    {
+      "code": "fr",
+      "name": "France",
+      "flag": "https://flagcdn.com/w80/fr.png",
+      "tel": "+33 980350149",
+      "a1": "9360 Sunset Ave",
+      "a2": "Apt 1815-836",
+      "city": "Paris",
+      "state": "",
+      "zip": "39570",
+      "status": "soon",
+      "features": {
+        "consolidation": true,
+        "trueprice": false,
+        "schedule": "flexible",
+        "carrier": true,
+        "dangerous": false
+      },
+      "confirmed": false
+    },
+    {
+      "code": "it",
+      "name": "Italy",
+      "flag": "https://flagcdn.com/w80/it.png",
+      "tel": "+39 78189219",
+      "a1": "7338 Harbor Dr",
+      "a2": "Apt 2751-625",
+      "city": "Rome",
+      "state": "",
+      "zip": "87400",
+      "status": "soon",
+      "features": {
+        "consolidation": false,
+        "trueprice": false,
+        "schedule": "automatic",
+        "carrier": false,
+        "dangerous": false
+      },
+      "confirmed": false
+    },
+    {
+      "code": "es",
+      "name": "Spain",
+      "flag": "https://flagcdn.com/w80/es.png",
+      "tel": "+34 68726273",
+      "a1": "6555 Market St",
+      "a2": "Apt 8617-769",
+      "city": "Madrid",
+      "state": "",
+      "zip": "30658",
+      "status": "soon",
+      "features": {
+        "consolidation": false,
+        "trueprice": false,
+        "schedule": "automatic",
+        "carrier": false,
+        "dangerous": false
+      },
+      "confirmed": false
+    },
+    {
+      "code": "jp",
+      "name": "Japan",
+      "flag": "https://flagcdn.com/w80/jp.png",
+      "tel": "+81 81424178",
+      "a1": "6896 Riverside Pkwy",
+      "a2": "Suite 5984-288",
+      "city": "Tokyo",
+      "state": "",
+      "zip": "44568",
+      "status": "soon",
+      "features": {
+        "consolidation": true,
+        "trueprice": true,
+        "schedule": "flexible",
+        "carrier": true,
+        "dangerous": false
+      },
+      "confirmed": false
+    },
+    {
+      "code": "kr",
+      "name": "South Korea",
+      "flag": "https://flagcdn.com/w80/kr.png",
+      "tel": "+82 76217450",
+      "a1": "5817 Industrial Way",
+      "a2": "Unit 7333-229",
+      "city": "Seoul",
+      "state": "",
+      "zip": "19190",
+      "status": "soon",
+      "features": {
+        "consolidation": true,
+        "trueprice": false,
+        "schedule": "flexible",
+        "carrier": false,
+        "dangerous": false
+      },
+      "confirmed": false
+    },
+    {
+      "code": "cn",
+      "name": "China",
+      "flag": "https://flagcdn.com/w80/cn.png",
+      "tel": "+86 622461255",
+      "a1": "7140 Atlantic Blvd",
+      "a2": "Ste 5805-518",
+      "city": "Beijing",
+      "state": "",
+      "zip": "23239",
+      "status": "soon",
+      "features": {
+        "consolidation": false,
+        "trueprice": false,
+        "schedule": "automatic",
+        "carrier": false,
+        "dangerous": false
+      },
+      "confirmed": false
+    },
+    {
+      "code": "ca",
+      "name": "Canada",
+      "flag": "https://flagcdn.com/w80/ca.png",
+      "tel": "+1 888970946",
+      "a1": "9145 Riverside Pkwy",
+      "a2": "Apt 8301-143",
+      "city": "Ottawa",
+      "state": "",
+      "zip": "86320",
+      "status": "soon",
+      "features": {
+        "consolidation": true,
+        "trueprice": true,
+        "schedule": "flexible",
+        "carrier": true,
+        "dangerous": true
+      },
+      "confirmed": false
+    },
+    {
+      "code": "au",
+      "name": "Australia",
+      "flag": "https://flagcdn.com/w80/au.png",
+      "tel": "+61 56667331",
+      "a1": "7648 Royal Sq",
+      "a2": "Unit 8020-777",
+      "city": "Canberra",
+      "state": "",
+      "zip": "66462",
+      "status": "soon",
+      "features": {
+        "consolidation": true,
+        "trueprice": false,
+        "schedule": "flexible",
+        "carrier": true,
+        "dangerous": false
+      },
+      "confirmed": false
+    },
+    {
+      "code": "ae",
+      "name": "United Arab Emirates",
+      "flag": "https://flagcdn.com/w80/ae.png",
+      "tel": "+971 5597640",
+      "a1": "3883 Royal Sq",
+      "a2": "Box 8918-763",
+      "city": "Abu Dhabi",
+      "state": "",
+      "zip": "64104",
+      "status": "soon",
+      "features": {
+        "consolidation": false,
+        "trueprice": false,
+        "schedule": "automatic",
+        "carrier": false,
+        "dangerous": false
+      },
+      "confirmed": false
+    }
+  ]
+}

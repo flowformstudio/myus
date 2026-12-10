@@ -3,14 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>All Locations · MyUS.com</title>
-  <link rel="stylesheet" href="../styles/tokens.css" />
+  <title>All Addresses · MyUS.com</title>
+  <link rel="stylesheet" href="../styles/tokens.css?v=h1" />
+  <!-- MyUS Design System tokens (v0.4). Loaded after the page's own tokens so the system values win. -->
+  <link rel="stylesheet" href="../../design-system/tokens.css" />
   <link rel="stylesheet" href="../styles/base.css" />
-  <link rel="stylesheet" href="../styles/dashboard.css?v=2" />
-  <link rel="stylesheet" href="../styles/components.css" />
-  <link rel="stylesheet" href="../styles/multi.css" />
+  <link rel="stylesheet" href="../styles/dashboard.css?v=h3" />
+  <link rel="stylesheet" href="../styles/components.css?v=h1" />
+  <link rel="stylesheet" href="../styles/multi.css?v=h1" />
+  <link rel="stylesheet" href="../styles/addresses.css?v=h65" />
 </head>
-<body class="page all-loc-page" data-page="all-locations">
+<body class="page" data-page="all-locations">
 
   <div data-slot="topbar"></div>
 
@@ -20,40 +23,61 @@
     <main class="main">
 
       <div class="page-header">
-        <h1>All locations</h1>
+        <div>
+          <h1>All Addresses</h1>
+          <div class="muted" style="margin-top:6px">Every MyUS facility at a glance. Favorite the ones you use and open an address for its packages and details.</div>
+        </div>
         <span class="page-counter" data-page-counter>… locations</span>
       </div>
 
-      <section class="card">
-        <div class="loc-table-head">
-          <div>
-            <h3 style="color:var(--navy-900); margin-bottom: 6px">All Locations</h3>
-            <div class="count-line" data-loc-count style="font-size:14px;color:var(--ink-600);font-weight:500">… Locations</div>
-          </div>
-          <div class="loc-search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" placeholder="Search for location" />
-            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      <section class="ma-panel">
+
+        <!-- Totals per status. Each tile is a filter: select one or more. -->
+        <ul class="ma-tiles" aria-label="Filter locations by package status" data-ma-filter-tiles></ul>
+
+        <div class="ma-toolbar">
+          <label class="ma-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" placeholder="Search locations" aria-label="Search locations" data-ma-search />
+          </label>
+          <div class="ma-toolbar-right">
+            <button class="ma-clear" type="button" data-filter-clear hidden>Clear filter</button>
+            <span class="ma-count" aria-live="polite" data-ma-count></span>
+            <select class="ma-select" aria-label="Sort locations" data-ma-sort>
+              <option value="fav">Sort: Favorites first</option>
+              <option value="name">Sort: Name A to Z</option>
+              <option value="packages">Sort: Most packages</option>
+            </select>
           </div>
         </div>
 
-        <table class="loc-table" data-loc-table-full>
-          <thead>
-            <tr>
-              <th style="width:220px">Country</th>
-              <th>Address</th>
-              <th style="width:380px">Status <span class="sort-arrow">↑↓</span></th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
+        <div class="ma-table-wrap" role="region" aria-label="All addresses" tabindex="0">
+          <table class="ma-table" data-ma-table>
+            <thead>
+              <tr>
+                <th scope="col">Fav</th>
+                <th scope="col">Location</th>
+                <th scope="col">Ready to send</th>
+                <th scope="col">Action required</th>
+                <th scope="col">In review</th>
+                <th scope="col">Shipping queue</th>
+                <th scope="col">Shipped</th>
+                <th scope="col">Address</th>
+                <th scope="col"><span class="ma-sr">Open location</span></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
       </section>
 
     </main>
   </div>
 
   <div data-slot="footer"></div>
-  <script src="../scripts/data-render.js"></script>
-  <script src="../scripts/layout.js"></script>
+
+  <script src="../scripts/addresses.js?v=44"></script>
+  <script src="../scripts/layout.js?v=3"></script>
 </body>
 </html>

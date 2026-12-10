@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>At this facility · presentation explorations</title>
+<link rel="stylesheet" href="../../design-system/tokens.css">
+<style>
+/* Poppins, loaded the same way styles/base.css does (MyUS CDN). */
+@font-face { font-family: "Poppins"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("https://static.nc-myus.com/scripts/css/fonts/poppins/Poppins-Regular.woff2") format("woff2"),
+       url("https://static.nc-myus.com/scripts/css/fonts/poppins/Poppins-Regular.woff") format("woff"); }
+@font-face { font-family: "Poppins"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("https://static.nc-myus.com/scripts/css/fonts/poppins/Poppins-Medium.woff2") format("woff2"),
+       url("https://static.nc-myus.com/scripts/css/fonts/poppins/Poppins-Medium.woff") format("woff"); }
+@font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("https://static.nc-myus.com/scripts/css/fonts/poppins/Poppins-SemiBold.woff2") format("woff2"),
+       url("https://static.nc-myus.com/scripts/css/fonts/poppins/Poppins-SemiBold.woff") format("woff"); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Poppins", Roboto, Tahoma, sans-serif;
+  font-size: 14px; line-height: 1.45;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-text-primary);
+  background: var(--color-bg-page);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+button { font: inherit; cursor: pointer; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ─── Sheet chrome (not part of any direction) ─────────────────────── */
+.sheet { max-width: 1184px; margin: 0 auto; padding: var(--space-48) var(--space-32) var(--space-96); }
+.sheet-note {
+  display: inline-block; padding: var(--space-4) var(--space-12);
+  font-size: 12px; font-weight: 600; line-height: 16px;
+  color: var(--color-text-warning); background: var(--color-feedback-warning-bg);
+  border-radius: var(--radius-full);
+}
+.sheet h1 { margin-top: var(--space-16); font-size: 28px; font-weight: 600; line-height: 1.25; }
+.sheet-lede { max-width: 680px; margin-top: var(--space-8); color: var(--color-text-neutral); }
+
+.dir { margin-top: var(--space-48); padding-top: var(--space-32); border-top: 1px solid var(--color-border-default); }
+.dir-head { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-12); align-items: center; }
+.dir-letter {
+  display: grid; place-items: center; width: 32px; height: 32px;
+  font-size: 14px; font-weight: 600;
+  color: var(--color-text-inverse); background: var(--color-text-primary);
+  border-radius: var(--radius-full);
+}
+.dir-head h2 { font-size: 18px; font-weight: 600; line-height: 1.3; }
+.dir-why { grid-column: 2; max-width: 720px; margin-top: var(--space-4); color: var(--color-text-neutral); }
+.dir-grid {
+  display: grid; gap: var(--space-32);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  align-items: start; margin-top: var(--space-24);
+}
+.col { min-width: 0; max-width: 340px; }
+.col-cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-4) var(--space-8); margin-bottom: var(--space-12); }
+.col-cap strong { font-size: 13px; font-weight: 600; }
+.col-cap span { font-size: 12px; color: var(--color-text-neutral); }
+
+/* ─── Shared panel shell + info button + tooltip ───────────────────── */
+.panel {
+  width: 100%; padding: var(--space-24) var(--space-20);
+  background: var(--color-bg-subtle); border-radius: var(--radius-12);
+}
+.panel-title { font-size: 16px; font-weight: 600; line-height: 24px; }
+
+.info { position: relative; display: inline-flex; flex: none; vertical-align: middle; }
+.info-btn {
+  display: grid; place-items: center; width: 24px; height: 24px; padding: 0;
+  color: var(--color-text-secondary); background: transparent;
+  border: 0; border-radius: var(--radius-full);
+  transition: color .15s ease-in-out, background-color .15s ease-in-out;
+}
+.info-btn svg { width: 16px; height: 16px; }
+.info-btn:hover, .info.is-open .info-btn { color: var(--color-icon-link); background: var(--color-links-subtle); }
+.info-btn:focus-visible { outline: none; color: var(--color-icon-link); box-shadow: var(--focus-ring); }
+.tip {
+  position: fixed; z-index: 50; top: 0; left: 0;
+  width: 240px; max-width: calc(100vw - var(--space-16));
+  padding: var(--space-12);
+  font-size: 12px; font-weight: 400; line-height: 1.45; text-align: left; white-space: normal; letter-spacing: 0; text-transform: none;
+  color: var(--color-text-inverse); background: var(--color-text-primary);
+  border-radius: var(--radius-6);
+  box-shadow: 0 8px 24px rgba(16, 40, 61, .22);
+  opacity: 0; visibility: hidden;
+  transition: opacity .15s ease-in-out, visibility .15s ease-in-out;
+}
+.tip strong { display: block; margin-bottom: var(--space-4); font-size: 13px; font-weight: 600; }
+.tip::before { content: ""; position: absolute; inset: calc(var(--space-12) * -1) 0; z-index: -1; } /* hover bridge to the button */
+.tip::after {
+  content: ""; position: absolute; left: var(--arrow-x, 50%); top: 100%; margin-left: -6px;
+  border: 6px solid transparent; border-top-color: var(--color-text-primary);
+}
+.tip.is-below::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: var(--color-text-primary); }
+.info.is-open .tip { opacity: 1; visibility: visible; }
+
+.glyph { flex: none; width: 16px; height: 16px; }
+.glyph-yes { color: var(--color-feedback-success); }
+.glyph-no { color: var(--color-text-secondary); }
+
+/* Label + "i" kept together on the label's last line. */
+.label { font-weight: 600; line-height: 24px; }
+.label .info { margin-left: var(--space-4); }
+.nb { white-space: nowrap; }
+
+/* ─── A · Pill list (current) ──────────────────────────────────────── */
+.a-list { display: flex; flex-direction: column; gap: var(--space-20); margin-top: var(--space-20); }
+.a-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--space-8); }
+.a-pill { margin-top: 1px; padding: 3px var(--space-12); font-size: 12px; font-weight: 600; line-height: 16px; border-radius: var(--radius-full); }
+.a-pill.is-yes  { background: var(--color-feedback-success-bg); color: var(--color-text-success); }
+.a-pill.is-no   { background: var(--color-bg-page); color: var(--color-text-neutral); box-shadow: inset 0 0 0 1px var(--color-border-default); }
+.a-pill.is-auto { background: var(--color-feedback-warning-bg); color: var(--color-text-warning); }
+
+/* ─── B · Quiet values ─────────────────────────────────────────────── */
+.b-list { display: flex; flex-direction: column; gap: var(--space-16); margin-top: var(--space-20); }
+.b-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--space-12); }
+.b-row .label { font-weight: 500; }
+.b-val { display: inline-flex; align-items: center; gap: var(--space-4); font-weight: 600; line-height: 24px; }
+.b-val.is-no { font-weight: 500; color: var(--color-text-neutral); }
+
+/* ─── C · Grouped by answer ────────────────────────────────────────── */
+.c-mode { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-12); margin-top: var(--space-20); }
+.c-mode .label { font-weight: 500; }
+.c-mode-val { font-weight: 600; line-height: 24px; }
+.c-group { margin-top: var(--space-24); }
+.c-group h3 { font-size: 11px; font-weight: 600; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-neutral); }
+.c-items { display: flex; flex-direction: column; gap: var(--space-12); margin-top: var(--space-12); }
+.c-item { display: grid; grid-template-columns: 16px minmax(0, 1fr); column-gap: var(--space-12); align-items: start; }
+.c-item .glyph { margin-top: var(--space-4); }
+.c-group.is-no .label { font-weight: 500; color: var(--color-text-neutral); }
+
+/* ─── D · Summary sentence + chips ─────────────────────────────────── */
+.d-sum { margin-top: var(--space-12); font-size: 15px; font-weight: 500; line-height: 1.5; }
+.d-chips { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-20); }
+.d-chip {
+  display: inline-flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-12);
+  font-size: 12px; font-weight: 500; line-height: 16px;
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 1px var(--color-border-default);
+}
+.d-chip.is-yes, .d-chip.is-mode { background: var(--color-bg-page); }
+.d-chip.is-no { color: var(--color-text-neutral); }
+.d-chip .glyph { width: 14px; height: 14px; }
+
+/* ─── E · Both options shown, one selected ─────────────────────────── */
+.e-mode { margin-top: var(--space-20); }
+.e-mode .seg { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--space-8); }
+.e-list { display: flex; flex-direction: column; gap: var(--space-16); margin-top: var(--space-24); }
+.e-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--space-12); }
+.e-row .label { font-weight: 500; }
+.seg {
+  display: inline-grid; grid-template-columns: 1fr 1fr; padding: 2px;
+  background: var(--color-feedback-neutral-bg); border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 1px var(--color-border-default);
+}
+.seg-opt {
+  min-width: 40px; padding: 2px var(--space-8);
+  font-size: 12px; font-weight: 500; line-height: 16px; text-align: center;
+  color: var(--color-text-neutral); border-radius: var(--radius-full);
+}
+.e-mode .seg-opt { padding: var(--space-4) var(--space-8); }
+.seg-opt.is-on {
+  font-weight: 600; color: var(--color-text-primary); background: var(--color-bg-page);
+  box-shadow: 0 0 0 1px var(--color-border-strong), 0 1px 2px rgba(16, 40, 61, .12);
+}
+
+/* ─── F · Tiles ────────────────────────────────────────────────────── */
+.f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); margin-top: var(--space-20); }
+.f-tile {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  padding: var(--space-12); background: var(--color-bg-page); border-radius: var(--radius-12);
+}
+.f-tile.is-no { background: transparent; box-shadow: inset 0 0 0 1px var(--color-border-default); }
+.f-tile .info { position: absolute; top: var(--space-8); right: var(--space-8); }
+.f-ico { width: 20px; height: 20px; color: var(--color-icon-default); }
+.f-tile.is-no .f-ico { color: var(--color-text-secondary); }
+.f-name { margin-top: var(--space-12); font-size: 12px; font-weight: 500; line-height: 16px; color: var(--color-text-neutral); }
+.f-val { display: inline-flex; align-items: center; gap: var(--space-4); margin-top: 2px; font-size: 14px; font-weight: 600; line-height: 20px; }
+.f-tile.is-no .f-val { font-weight: 500; color: var(--color-text-neutral); }
+.f-tile.is-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: var(--space-12); align-items: center; padding-right: var(--space-48); }
+.f-tile.is-wide .f-ico { grid-row: 1 / 3; }
+.f-tile.is-wide .f-name { margin-top: 0; }
+.f-tile.is-wide .info { top: 50%; margin-top: -12px; }
+
+/* ─── G–J · Checklists: check = available, X + grey = not available ─── */
+.ck-list { display: flex; flex-direction: column; margin-top: var(--space-16); }
+.ck-row { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: var(--space-12); align-items: start; padding: var(--space-8) 0; }
+.ck-mark { display: grid; place-items: center; width: 20px; height: 24px; }
+.ck-mark svg { width: 18px; height: 18px; }
+.ck-row.is-yes .ck-mark { color: var(--color-feedback-success); }
+.ck-row.is-no .ck-mark  { color: var(--color-text-secondary); }
+.ck-row .label { font-weight: 500; }
+.ck-row.is-no .label { color: var(--color-text-secondary); }
+.ck-desc { display: block; font-size: 12px; line-height: 18px; color: var(--color-text-neutral); }
+.ck-row.is-no .ck-desc { color: var(--color-text-secondary); }
+
+/* G · plain checklist */
+.g .ck-row { padding: 6px 0; }
+
+/* H · capability sentences */
+.h .ck-row .label { font-weight: 500; line-height: 22px; }
+.h .ck-row { padding: var(--space-8) 0; }
+.h .ck-row + .ck-row { border-top: 1px solid var(--color-border-table); }
+
+/* I · title + description, round badges */
+.i .ck-row { grid-template-columns: 24px minmax(0, 1fr); padding: var(--space-12) 0; }
+.i .ck-row + .ck-row { border-top: 1px solid var(--color-border-table); }
+.i .ck-mark { width: 24px; height: 24px; border-radius: var(--radius-full); }
+.i .ck-mark svg { width: 14px; height: 14px; }
+.i .ck-row.is-yes .ck-mark { background: var(--color-feedback-success-bg); color: var(--color-text-success); }
+.i .ck-row.is-no .ck-mark  { background: var(--color-bg-page); box-shadow: inset 0 0 0 1px var(--color-border-default); }
+.i .ck-row .label { font-weight: 600; }
+.i .ck-row.is-no .label { font-weight: 500; }
+
+/* J · available first, then not available */
+.j-head { margin-top: var(--space-20); font-size: 11px; font-weight: 600; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-neutral); }
+.j-head + .ck-list { margin-top: var(--space-4); }
+.j .ck-row { padding: 6px 0; }
+.j-split { height: 1px; margin-top: var(--space-12); background: var(--color-border-default); }
+
+/* Shortlist tag on the directions Igor picked */
+.dir-pick { display: inline-block; margin-left: var(--space-8); padding: 2px var(--space-8); vertical-align: 2px; font-size: 11px; font-weight: 600; line-height: 16px; color: var(--color-text-success); background: var(--color-feedback-success-bg); border-radius: var(--radius-full); }
+
+/* ─── K · Big icons (Apple-style spec grid) ─────────────────────────── */
+.k-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-24) 0; margin-top: var(--space-24); }
+.k-item { width: 33.333%; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 var(--space-4); }
+.k-tile { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; }
+.k-tile svg.k-ico { width: 30px; height: 30px; }
+.k-item.is-yes .k-tile { background: var(--color-text-primary); color: var(--color-text-inverse); }
+.k-item.is-no .k-tile { color: var(--color-text-secondary); box-shadow: inset 0 0 0 2px var(--color-border-default); }
+.k-x { position: absolute; right: -6px; bottom: -6px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: var(--radius-full); color: var(--color-text-secondary); background: var(--color-bg-page); box-shadow: 0 0 0 2px var(--color-bg-subtle), inset 0 0 0 1px var(--color-border-default); }
+.k-x svg { width: 12px; height: 12px; }
+.k-name { margin-top: var(--space-12); font-size: 13px; font-weight: 600; line-height: 18px; }
+.k-name .label { font-weight: 600; line-height: 18px; }
+.k-name .info { margin-left: 0; }
+.k-name .info-btn { width: 20px; height: 20px; }
+.k-name .info-btn svg { width: 14px; height: 14px; }
+.k-item.is-no .k-name .label { font-weight: 500; color: var(--color-text-secondary); }
+
+/* ─── L · Outline icons, no tiles ───────────────────────────────────── */
+.l-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-32) 0; margin-top: var(--space-32); padding-bottom: var(--space-8); }
+.l-item { width: 50%; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 var(--space-4); }
+.l-glyph { position: relative; display: grid; place-items: center; width: 52px; height: 52px; color: var(--color-icon-default); }
+.l-glyph svg.k-ico { width: 44px; height: 44px; }
+.l-item.is-no .l-glyph { color: var(--color-icon-disabled); }
+.l-x { position: absolute; right: -6px; bottom: -2px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: var(--radius-full); color: var(--color-text-secondary); background: var(--color-bg-subtle); box-shadow: inset 0 0 0 1px var(--color-border-strong); }
+.l-x svg { width: 12px; height: 12px; }
+.l-name { margin-top: var(--space-12); font-size: 13px; line-height: 20px; }
+.l-name .label { font-weight: 600; line-height: 20px; }
+.l-name .info-btn { width: 20px; height: 20px; }
+.l-name .info-btn svg { width: 14px; height: 14px; }
+.l-item.is-no .l-name .label { font-weight: 500; color: var(--color-text-secondary); }
+
+/* ─── M · One-line icon strip ───────────────────────────────────────── */
+.m-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 var(--space-4); margin-top: var(--space-16); }
+.m-item { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: var(--space-4); }
+.m-glyph { position: relative; display: grid; place-items: center; width: 40px; height: 40px; color: var(--color-icon-default); }
+.m-glyph svg.k-ico { width: 28px; height: 28px; }
+.m-item.is-no .m-glyph { color: var(--color-icon-disabled); }
+.m-x { position: absolute; right: -1px; bottom: -1px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: var(--radius-full); color: var(--color-text-secondary); background: var(--color-bg-subtle); box-shadow: inset 0 0 0 1px var(--color-border-strong); }
+.m-x svg { width: 10px; height: 10px; }
+.m-name { margin-top: var(--space-4); font-size: 11px; line-height: 14px; }
+.m-name .label { font-weight: 600; line-height: 14px; }
+.m-item.is-no .m-name .label { font-weight: 500; color: var(--color-text-secondary); }
+.m-item .label .info { position: absolute; top: -4px; right: calc(50% - 34px); margin-left: 0; }
+.m-item .info-btn { width: 20px; height: 20px; }
+.m-item .info-btn svg { width: 14px; height: 14px; }
+
+/* ─── N · Spec-sheet rows, icon badge + name ────────────────────────── */
+.n-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-20) var(--space-8); margin-top: var(--space-24); }
+.n-item { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: var(--space-8); align-items: center; }
+.n-badge { position: relative; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-full); }
+.n-badge svg.k-ico { width: 20px; height: 20px; }
+.n-item.is-yes .n-badge { color: var(--color-text-inverse); background: var(--color-text-primary); }
+.n-item.is-no .n-badge { color: var(--color-text-secondary); box-shadow: inset 0 0 0 1.5px var(--color-border-strong); }
+.n-x { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: var(--radius-full); color: var(--color-text-secondary); background: var(--color-bg-page); box-shadow: 0 0 0 2px var(--color-bg-subtle), inset 0 0 0 1px var(--color-border-default); }
+.n-x svg { width: 10px; height: 10px; }
+.n-name { min-width: 0; font-size: 13px; line-height: 18px; }
+.n-name .label { font-weight: 600; line-height: 18px; }
+.n-name .info { margin-left: 0; }
+.n-name .info-btn { width: 20px; height: 20px; vertical-align: -5px; }
+.n-name .info-btn svg { width: 14px; height: 14px; }
+.n-item.is-no .n-name .label { font-weight: 500; color: var(--color-text-secondary); }
+
+/* ─── O · Big icons with the explanation visible ────────────────────── */
+.o-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-24) 0; margin-top: var(--space-24); }
+.o-item { width: 50%; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 var(--space-8); }
+.o-item .k-tile { flex: none; }
+.o-item.is-yes .k-tile { background: var(--color-text-primary); color: var(--color-text-inverse); }
+.o-item.is-no .k-tile { color: var(--color-text-secondary); box-shadow: inset 0 0 0 2px var(--color-border-default); }
+.o-item:last-child:nth-child(odd) { width: 100%; }
+.o-item:last-child:nth-child(odd) .o-desc { max-width: 160px; }
+.o-name { margin-top: var(--space-12); font-size: 13px; line-height: 18px; }
+.o-name .label { font-weight: 600; line-height: 18px; }
+.o-name .info { margin-left: 0; }
+.o-name .info-btn { width: 20px; height: 20px; vertical-align: -5px; }
+.o-name .info-btn svg { width: 14px; height: 14px; }
+.o-desc { display: block; margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--color-text-neutral); }
+.o-item.is-no .o-name .label, .o-item.is-no .o-desc { font-weight: 500; color: var(--color-text-secondary); }
+.o-item.is-no .o-desc { font-weight: 400; }
+
+@media (max-width: 600px) {
+  .sheet { padding: var(--space-32) var(--space-16) var(--space-64); }
+  .sheet h1 { font-size: 22px; }
+  .dir { margin-top: var(--space-32); padding-top: var(--space-24); }
+}
+@media (prefers-reduced-motion: reduce) { .tip, .info-btn { transition: none; } }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <p class="sheet-note">Exploration only. Not part of the product.</p>
+  <h1>&ldquo;At this facility&rdquo;: ways to present it</h1>
+  <p class="sheet-lede">The same five attributes, shown at the panel&rsquo;s real width (340px) for three real facilities. Turkey is the stress test: one automatic schedule and four &ldquo;No&rdquo; answers. Every &ldquo;i&rdquo; works on hover, keyboard focus and tap; Esc closes it.</p>
+  <div id="directions"></div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* Copied from data/facilities.json (features[] and the us, gb, tr values). */
+  var FEATURES = [
+    { key: 'consolidation', label: 'Consolidation', type: 'bool',
+      sub: { yes: 'Combine packages into one shipment', no: 'Each package ships on its own' },
+      info: 'Consolidation means we combine several packages into one box before shipping, which usually lowers your shipping cost.' },
+    { key: 'trueprice', label: 'TruePrice weight-only pricing', short: 'TruePrice', type: 'bool',
+      sub: { yes: 'Pay by actual weight, no dimensional fees', no: 'Rates use weight and box size' },
+      info: 'With TruePrice you pay for the actual weight of your shipment only. Box dimensions do not affect the rate.' },
+    { key: 'schedule', label: 'Shipping schedule', short: 'Schedule', type: 'schedule',
+      sub: { flexible: 'You decide when packages ship', automatic: 'Packages ship as soon as they arrive' },
+      info: 'Flexible: hold packages and send a ship request when you are ready. Automatic: every package ships out as soon as it is received, with no ship request.' },
+    { key: 'carrier', label: 'Carrier choice', type: 'bool',
+      sub: { yes: 'Pick your carrier and delivery speed', no: 'We select the carrier for you' },
+      info: 'Where carrier choice is available you can compare carriers and delivery speeds for each shipment.' },
+    { key: 'dangerous', label: 'Dangerous goods shipping', short: 'Dangerous goods', type: 'bool',
+      sub: { yes: 'Perfume, batteries, nail polish and similar', no: 'Restricted items cannot ship from here' },
+      info: 'Dangerous goods are items such as perfume, aerosols, nail polish and lithium batteries that need special handling.' }
+  ];
+  var FACILITIES = [
+    { code: 'us', name: 'United States', note: 'everything available',
+      features: { consolidation: true, trueprice: true, schedule: 'flexible', carrier: true, dangerous: true } },
+    { code: 'gb', name: 'United Kingdom', note: 'no TruePrice',
+      features: { consolidation: true, trueprice: false, schedule: 'flexible', carrier: true, dangerous: true } },
+    { code: 'tr', name: 'Turkey', note: 'stress test: automatic, the rest no',
+      features: { consolidation: false, trueprice: false, schedule: 'automatic', carrier: false, dangerous: false } }
+  ];
+
+  var SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ';
+  var ICON = {
+    info: SVG + 'stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></svg>',
+    yes: SVG + 'class="glyph glyph-yes" stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+    no: SVG + 'class="glyph glyph-no" stroke-width="2.6"><path d="M7 12h10"/></svg>',
+    check: SVG + 'stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+    x: SVG + 'stroke-width="2.4"><path d="M7 7l10 10M17 7 7 17"/></svg>',
+    k_consolidation: SVG + 'class="k-ico" stroke-width="1.6"><path d="M3 9.5 7.5 7l4.5 2.5V15l-4.5 2.5L3 15V9.5Z"/><path d="m3 9.5 4.5 2.5L12 9.5M7.5 12v5.5"/><path d="M12 9.5 16.5 7 21 9.5V15l-4.5 2.5L12 15"/><path d="m12 9.5 4.5 2.5L21 9.5M16.5 12v5.5"/></svg>',
+    k_trueprice: SVG + 'class="k-ico" stroke-width="1.6"><path d="M5.5 9.5h13l2 10.5h-17l2-10.5Z"/><circle cx="12" cy="6" r="2.5"/><path d="M9.5 15h5"/></svg>',
+    k_schedule: SVG + 'class="k-ico" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="m9 14.5 2 2 4-4"/></svg>',
+    k_carrier: SVG + 'class="k-ico" stroke-width="1.6"><path d="M2.5 6.5h11v9.5h-11zM13.5 10h4.5l3.5 3.5V16h-8"/><circle cx="7" cy="17.5" r="1.9"/><circle cx="17" cy="17.5" r="1.9"/></svg>',
+    k_dangerous: SVG + 'class="k-ico" stroke-width="1.6"><path d="M12 3.5 21.5 20h-19L12 3.5Z"/><path d="M12 10v4.5M12 17.5h.01"/></svg>',
+    consolidation: SVG + 'class="f-ico" stroke-width="1.8"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>',
+    trueprice: SVG + 'class="f-ico" stroke-width="1.8"><path d="M6.5 9h11L20 20H4L6.5 9Z"/><circle cx="12" cy="6" r="3"/></svg>',
+    schedule: SVG + 'class="f-ico" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    carrier: SVG + 'class="f-ico" stroke-width="1.8"><path d="M2.5 6h11v10h-11zM13.5 10h4.5l3.5 3.5V16h-8"/><circle cx="7" cy="17.5" r="1.9"/><circle cx="17" cy="17.5" r="1.9"/></svg>',
+    dangerous: SVG + 'class="f-ico" stroke-width="1.8"><path d="m12 2.5 9.5 9.5-9.5 9.5L2.5 12 12 2.5Z"/><path d="M12 8v5M12 16h.01"/></svg>'
+  };
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* One attribute at one facility, resolved to what every direction needs. */
+  function resolve(def, f) {
+    var v = f.features[def.key];
+    if (def.type === 'schedule') {
+      return { def: def, mode: true, state: v === 'automatic' ? 'auto' : 'flex', value: v === 'automatic' ? 'Automatic' : 'Flexible', sub: def.sub[v] };
+    }
+    return { def: def, mode: false, state: v ? 'yes' : 'no', value: v ? 'Yes' : 'No', sub: def.sub[v ? 'yes' : 'no'] };
+  }
+  function rows(f) { return FEATURES.map(function (d) { return resolve(d, f); }); }
+
+  /* Checklists treat every attribute as "can I do this here?". The schedule
+     becomes "Flexible shipping schedule": ticked when flexible, crossed when
+     packages ship automatically. */
+  var CAN = {
+    consolidation: { name: 'Consolidation', line: 'Combine packages into one shipment', desc: 'Fewer boxes, usually a lower shipping cost' },
+    trueprice: { name: 'TruePrice weight-only pricing', line: 'Pay by weight only, with TruePrice', desc: 'No extra charge for box size' },
+    schedule: { name: 'Flexible shipping schedule', line: 'Choose when your packages ship', desc: 'Hold packages until you send a ship request' },
+    carrier: { name: 'Carrier choice', line: 'Pick your carrier and delivery speed', desc: 'Compare carriers for each shipment' },
+    dangerous: { name: 'Dangerous goods shipping', line: 'Ship perfume, batteries and similar items', desc: 'Items that need special handling' }
+  };
+  function can(r) { return r.mode ? r.state === 'flex' : r.state === 'yes'; }
+  function ckRow(r, text, withDesc) {
+    var ok = can(r), c = CAN[r.def.key];
+    return '<li class="ck-row ' + (ok ? 'is-yes' : 'is-no') + '">' +
+      '<span class="ck-mark">' + (ok ? ICON.check : ICON.x) + '<span class="sr">' + (ok ? 'Available: ' : 'Not available: ') + '</span></span>' +
+      '<span>' + label(r, text || c.name) + (withDesc ? '<span class="ck-desc">' + esc(c.desc) + '</span>' : '') + '</span></li>';
+  }
+
+  var tipSeq = 0;
+  function info(r) {
+    var id = 'tip-' + (++tipSeq);
+    return '<span class="info">' +
+      '<button class="info-btn" type="button" aria-label="About ' + esc(r.def.label) + '" aria-describedby="' + id + '" aria-expanded="false">' + ICON.info + '</button>' +
+      '<span class="tip" role="tooltip" id="' + id + '"><strong>' + esc(r.sub) + '</strong>' + esc(r.def.info) + '</span>' +
+    '</span>';
+  }
+  /* Label with the "i" glued to its last word so the icon never wraps alone. */
+  function label(r, text) {
+    var words = esc(text || r.def.label).split(' ');
+    var last = words.pop();
+    return '<span class="label">' + (words.length ? words.join(' ') + ' ' : '') + '<span class="nb">' + last + info(r) + '</span></span>';
+  }
+  function glyph(r) { return r.state === 'yes' ? ICON.yes : ICON.no; }
+  var TITLE = '<h3 class="panel-title">At this facility</h3>';
+
+  /* ── A · the current pill list ── */
+  function dirA(f) {
+    return TITLE + '<ul class="a-list">' + rows(f).map(function (r) {
+      var cls = r.state === 'auto' ? 'is-auto' : r.state === 'no' ? 'is-no' : 'is-yes';
+      return '<li class="a-row">' + label(r) + '<span class="a-pill ' + cls + '">' + r.value + '</span></li>';
+    }).join('') + '</ul>';
+  }
+
+  /* ── B · quiet text values ── */
+  function dirB(f) {
+    return TITLE + '<ul class="b-list">' + rows(f).map(function (r) {
+      return '<li class="b-row">' + label(r) +
+        '<span class="b-val is-' + r.state + '">' + (r.mode ? '' : glyph(r)) + r.value + '</span></li>';
+    }).join('') + '</ul>';
+  }
+
+  /* ── C · grouped by answer ── */
+  function dirC(f) {
+    var all = rows(f);
+    var mode = all.filter(function (r) { return r.mode; })[0];
+    function group(state, title) {
+      var items = all.filter(function (r) { return r.state === state; });
+      if (!items.length) return '';
+      return '<section class="c-group is-' + state + '"><h3>' + title + '</h3><ul class="c-items">' + items.map(function (r) {
+        return '<li class="c-item">' + glyph(r) + label(r) + '</li>';
+      }).join('') + '</ul></section>';
+    }
+    return TITLE +
+      '<div class="c-mode">' + label(mode) + '<span class="c-mode-val">' + mode.value + '</span></div>' +
+      group('yes', 'Available here') + group('no', 'Not at this facility');
+  }
+
+  /* ── D · one sentence, then chips ── */
+  function summary(f) {
+    var all = rows(f);
+    var mode = all.filter(function (r) { return r.mode; })[0];
+    var no = all.filter(function (r) { return r.state === 'no'; });
+    var yes = all.filter(function (r) { return r.state === 'yes'; });
+    var first = mode.state === 'auto' ? 'Packages ship as soon as they arrive.' : 'You decide when your packages ship.';
+    var second;
+    if (!no.length) second = 'Every service is available here.';
+    else if (!yes.length) second = 'Each package ships on its own.';
+    else {
+      var names = no.map(function (r) { return r.def.short || r.def.label.toLowerCase(); });
+      second = 'Everything is available except ' + (names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0]) + '.';
+    }
+    return first + ' ' + second;
+  }
+  function dirD(f) {
+    return TITLE + '<p class="d-sum">' + esc(summary(f)) + '</p><ul class="d-chips">' + rows(f).map(function (r) {
+      var short = r.def.short || r.def.label;
+      if (r.mode) return '<li class="d-chip is-mode">' + esc(short) + ': ' + r.value + info(r) + '</li>';
+      return '<li class="d-chip is-' + r.state + '">' + glyph(r) + esc(short) +
+        '<span class="sr">: ' + (r.state === 'yes' ? 'available' : 'not available') + '</span>' + info(r) + '</li>';
+    }).join('') + '</ul>';
+  }
+
+  /* ── E · both options visible, the facility's one selected ── */
+  function seg(opts, on) {
+    return '<span class="seg">' + opts.map(function (o) {
+      return o === on
+        ? '<span class="seg-opt is-on">' + o + '</span>'
+        : '<span class="seg-opt" aria-hidden="true">' + o + '</span>';
+    }).join('') + '</span>';
+  }
+  function dirE(f) {
+    var all = rows(f);
+    var mode = all.filter(function (r) { return r.mode; })[0];
+    return TITLE +
+      '<div class="e-mode">' + label(mode) + seg(['Flexible', 'Automatic'], mode.value) + '</div>' +
+      '<ul class="e-list">' + all.filter(function (r) { return !r.mode; }).map(function (r) {
+        return '<li class="e-row">' + label(r, r.def.short) + seg(['Yes', 'No'], r.value) + '</li>';
+      }).join('') + '</ul>';
+  }
+
+  /* ── F · tiles ── */
+  function dirF(f) {
+    var all = rows(f);
+    var mode = all.filter(function (r) { return r.mode; })[0];
+    function tile(r) {
+      return '<li class="f-tile is-' + r.state + (r.mode ? ' is-wide' : '') + '">' + ICON[r.def.key] +
+        '<span class="f-name">' + esc(r.mode ? r.def.label : (r.def.short || r.def.label)) + '</span>' +
+        '<span class="f-val">' + (r.mode ? '' : glyph(r)) + r.value + '</span>' + info(r) + '</li>';
+    }
+    return TITLE + '<ul class="f-grid">' + tile(mode) + all.filter(function (r) { return !r.mode; }).map(tile).join('') + '</ul>';
+  }
+
+  /* ── G · plain checklist, the five names ── */
+  function dirG(f) {
+    return TITLE + '<ul class="ck-list g">' + rows(f).map(function (r) { return ckRow(r); }).join('') + '</ul>';
+  }
+
+  /* ── H · capability sentences ── */
+  function dirH(f) {
+    return TITLE + '<ul class="ck-list h">' + rows(f).map(function (r) { return ckRow(r, CAN[r.def.key].line); }).join('') + '</ul>';
+  }
+
+  /* ── I · name + one-line description, round badges ── */
+  function dirI(f) {
+    return TITLE + '<ul class="ck-list i">' + rows(f).map(function (r) { return ckRow(r, null, true); }).join('') + '</ul>';
+  }
+
+  /* ── K · big icons, Apple-style spec grid ── */
+  var KNAME = { consolidation: 'Consolidation', trueprice: 'TruePrice', schedule: 'Flexible schedule', carrier: 'Carrier choice', dangerous: 'Dangerous goods' };
+  function dirK(f) {
+    return TITLE + '<ul class="k-grid">' + rows(f).map(function (r) {
+      var ok = can(r);
+      return '<li class="k-item ' + (ok ? 'is-yes' : 'is-no') + '">' +
+        '<span class="k-tile">' + ICON['k_' + r.def.key] + (ok ? '' : '<span class="k-x">' + ICON.x + '</span>') + '</span>' +
+        '<span class="sr">' + (ok ? 'Available: ' : 'Not available: ') + '</span>' +
+        '<span class="k-name">' + label(r, KNAME[r.def.key]) + '</span></li>';
+    }).join('') + '</ul>';
+  }
+
+  /* L–N share one "is it here?" wrapper; the schedule uses a plain calendar
+     (no tick inside) so a crossed-out schedule does not read as a contradiction. */
+  ICON.s_schedule = SVG + 'class="k-ico" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 16.5h.01M12 16.5h.01"/></svg>';
+  function bigIcon(r) { return r.def.key === 'schedule' ? ICON.s_schedule : ICON['k_' + r.def.key]; }
+  function iconDir(f, list, item, names) {
+    return TITLE + '<ul class="' + list + '">' + rows(f).map(function (r) {
+      var ok = can(r);
+      return '<li class="' + item + ' ' + (ok ? 'is-yes' : 'is-no') + '">' + names(r, ok) + '</li>';
+    }).join('') + '</ul>';
+  }
+  function srState(ok) { return '<span class="sr">' + (ok ? 'Available: ' : 'Not available: ') + '</span>'; }
+
+  /* ── L · outline icons only, 2 + 2 + 1 ── */
+  function dirL(f) {
+    return iconDir(f, 'l-grid', 'l-item', function (r, ok) {
+      return '<span class="l-glyph">' + bigIcon(r) + (ok ? '' : '<span class="l-x">' + ICON.x + '</span>') + '</span>' +
+        srState(ok) + '<span class="l-name">' + label(r, KNAME[r.def.key]) + '</span>';
+    });
+  }
+
+  /* ── M · one compact strip of five ── */
+  var MNAME = { consolidation: 'Combine packages', trueprice: 'TruePrice', schedule: 'Flexible schedule', carrier: 'Carrier choice', dangerous: 'Dangerous goods' };
+  function dirM(f) {
+    return iconDir(f, 'm-strip', 'm-item', function (r, ok) {
+      return '<span class="m-glyph">' + bigIcon(r) + (ok ? '' : '<span class="m-x">' + ICON.x + '</span>') + '</span>' +
+        srState(ok) + '<span class="m-name">' + label(r, MNAME[r.def.key]) + '</span>';
+    });
+  }
+
+  /* ── N · spec-sheet rows: round badge left, name right ── */
+  function dirN(f) {
+    return iconDir(f, 'n-grid', 'n-item', function (r, ok) {
+      return '<span class="n-badge">' + bigIcon(r) + (ok ? '' : '<span class="n-x">' + ICON.x + '</span>') + '</span>' +
+        '<span class="n-name">' + srState(ok) + label(r, KNAME[r.def.key]) + '</span>';
+    });
+  }
+
+  /* ── O · big icon, title, and the explanation for this facility ── */
+  ICON.dash = SVG + 'stroke-width="2.4"><path d="M7 12h10"/></svg>';
+  function dirO(f) {
+    return iconDir(f, 'o-grid', 'o-item', function (r, ok) {
+      return '<span class="k-tile">' + bigIcon(r) + (ok ? '' : '<span class="k-x">' + ICON.dash + '</span>') + '</span>' +
+        srState(ok) + '<span class="o-name">' + label(r, KNAME[r.def.key]) + '</span>' +
+        '<span class="o-desc">' + esc(r.sub) + '</span>';
+    });
+  }
+
+  /* ── J · available first, then not available ── */
+  function dirJ(f) {
+    var all = rows(f), yes = all.filter(can), no = all.filter(function (r) { return !can(r); });
+    var out = TITLE;
+    if (yes.length) out += '<p class="j-head">Available</p><ul class="ck-list j">' + yes.map(function (r) { return ckRow(r); }).join('') + '</ul>';
+    if (yes.length && no.length) out += '<div class="j-split" aria-hidden="true"></div>';
+    if (no.length) out += '<p class="j-head">Not available here</p><ul class="ck-list j">' + no.map(function (r) { return ckRow(r); }).join('') + '</ul>';
+    return out;
+  }
+
+  var DIRECTIONS = [
+    { id: 'A', name: 'Pill list (current)', why: 'The baseline: label on the left, the answer in a tinted pill on the right. Familiar, but five coloured pills compete with each other and amber makes "Automatic" read as a warning.', render: dirA },
+    { id: 'B', name: 'Quiet values', why: 'Same rows with the pills removed: a small check or dash beside a plain word, and the schedule as neutral text. The fewest elements of the six; "No" is as legible as "Yes" without any tint.', render: dirB },
+    { id: 'C', name: 'Grouped by answer', why: 'Answers the real question, "what can I do here?", by sorting: schedule first, then what is available, then a muted list of what is not. The word "No" never repeats, so Turkey stays calm.', render: dirC },
+    { id: 'D', name: 'Summary sentence + chips', why: 'One plain sentence (built from the data by rule) says what matters; compact chips underneath carry the detail and the "i" icons for anyone who wants it.', render: dirD },
+    { id: 'E', name: 'Both options shown', why: 'Shows the alternative next to the answer, so "Automatic" and "No" read as one of two neutral settings rather than a verdict. Schedule leads as the mode; short labels keep rows to one line. Risk: it can look clickable.', render: dirE },
+    { id: 'F', name: 'Tiles', why: 'An icon-led 2-column grid with the schedule as a full-width tile. The most visual and the easiest to recognise at a glance, but also the most elements; unavailable tiles recede to an outline.', render: dirF },
+    { id: 'G', pick: true, name: 'Checklist', why: 'Textual and plain: every feature listed in the same order with a green check where it is available, and a grey X with grey text where it is not. The schedule reads as "Flexible shipping schedule", so automatic facilities get an X there.', render: dirG },
+    { id: 'H', name: 'Checklist in plain words', why: 'The same checklist, written as what you can do ("Combine packages into one shipment") rather than the feature name. Friendlier for new members; the details stay under the "i".', render: dirH },
+    { id: 'I', pick: true, name: 'Checklist with a short line each', why: 'The most textual: the feature name plus one short line under it, with the check or X in a small round badge. Clearest on its own, but the longest panel.', render: dirI },
+    { id: 'J', pick: true, name: 'Checklist, available first', why: 'Same check and X, sorted: what you can do here on top, what you cannot below a divider. Keeps the checks together, at the cost of the order changing from one facility to the next.', render: dirJ },
+    { id: 'L', name: 'Outline icons', why: 'The same idea with the tiles taken away: a large line icon and its name, two to a row with the last one centred. Features not offered here turn light grey with a small X, so the panel reads by shape before you read a word.', render: dirL },
+    { id: 'N', name: 'Spec sheet', why: 'Two columns of round icon badges with the name beside each, like the feature list on a product spec page. A solid navy badge means it is here; a grey outline with an X means it is not.', render: dirN }
+  ];
+
+  document.getElementById('directions').innerHTML = DIRECTIONS.map(function (d) {
+    return '<section class="dir" aria-labelledby="dir-' + d.id + '">' +
+      '<div class="dir-head"><span class="dir-letter" aria-hidden="true">' + d.id + '</span>' +
+      '<h2 id="dir-' + d.id + '"><span class="sr">' + d.id + ': </span>' + esc(d.name) + (d.pick ? '<span class="dir-pick">Shortlisted</span>' : '') + '</h2>' +
+      '<p class="dir-why">' + esc(d.why) + '</p></div>' +
+      '<div class="dir-grid">' + FACILITIES.map(function (f) {
+        return '<div class="col"><p class="col-cap"><strong>' + esc(f.name) + '</strong><span>' + esc(f.note) + '</span></p>' +
+          '<div class="panel" data-dir="' + d.id + '" data-code="' + f.code + '">' + d.render(f) + '</div></div>';
+      }).join('') + '</div></section>';
+  }).join('');
+
+  /* ── Tooltips: hover, focus-visible, click/tap to pin, Esc to close, kept inside the viewport ── */
+  var open = null, pinned = false, closeTimer = 0;
+
+  function place(w) {
+    var btn = w.querySelector('.info-btn'), tip = w.querySelector('.tip');
+    var b = btn.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var tw = tip.offsetWidth, th = tip.offsetHeight, m = 8;
+    var cx = b.left + b.width / 2;
+    var left = Math.max(m, Math.min(cx - tw / 2, vw - tw - m));
+    var top = b.top - th - m, below = false;
+    if (top < m && b.bottom + m + th <= vh) { top = b.bottom + m; below = true; }
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = Math.round(top) + 'px';
+    tip.style.setProperty('--arrow-x', Math.round(Math.max(14, Math.min(cx - left, tw - 14))) + 'px');
+    tip.classList.toggle('is-below', below);
+  }
+  function show(w) {
+    clearTimeout(closeTimer);
+    if (open && open !== w) hide();
+    open = w; place(w);
+    w.classList.add('is-open');
+    w.querySelector('.info-btn').setAttribute('aria-expanded', 'true');
+  }
+  function hide() {
+    clearTimeout(closeTimer);
+    if (!open) return;
+    open.classList.remove('is-open');
+    open.querySelector('.info-btn').setAttribute('aria-expanded', 'false');
+    open = null; pinned = false;
+  }
+  document.querySelectorAll('.info').forEach(function (w) {
+    var btn = w.querySelector('.info-btn');
+    w.addEventListener('mouseenter', function () { if (!(pinned && open !== w)) show(w); else { pinned = false; show(w); } });
+    w.addEventListener('mouseleave', function () { if (open === w && !pinned) closeTimer = setTimeout(hide, 120); });
+    btn.addEventListener('focus', function () { if (btn.matches(':focus-visible')) show(w); });
+    btn.addEventListener('blur', function () { if (open === w && !pinned) hide(); });
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (open === w && pinned) { hide(); return; }
+      show(w); pinned = true;
+    });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+  document.addEventListener('click', function (e) { if (open && !open.contains(e.target)) hide(); });
+  window.addEventListener('scroll', function () { if (open) place(open); }, { passive: true });
+  window.addEventListener('resize', function () { if (open) place(open); });
+})();
+</script>
+</body>
+</html>
