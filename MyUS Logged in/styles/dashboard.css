@@ -433,3 +433,10 @@ body { background: var(--ink-50); }
 /* Small screens: the remove-favourite ✕ in the menu is always visible (no hover needed) */
 @media (max-width: 900px) { .sidebar-fav-remove { opacity: 1; } }
 .sidebar-link-active .nav-ic.nav-ic-filled { filter: none; }
+/* Back arrow (Shop & Ship BackLink), left of the page title (Igor 12-10) */
+.back-link { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-left: -8px; border-radius: 999px; color: var(--navy-900); flex: none; transform: translateY(-1px); }
+.back-link:hover { background: var(--color-bg-row-hover, #F4F6F8); }
+.back-link:focus-visible { outline: 2px solid var(--blue-500, #0C71C9); outline-offset: 2px; }
+.back-link[hidden] { display: none; }
+.page-title-row { display: flex; align-items: center; gap: 6px; }
+.loc-page-title .back-link { margin-right: -6px; }

@@ -48,6 +48,7 @@
     if (activeIc) { activeIc.src = activeIc.dataset.activeSrc; activeIc.classList.add('nav-ic-filled'); } // data-active-src is already rewritten by fix()
     await renderFavorites();
     wireMobileMenu();
+    wireBackLinks();
   }
 
   // Favorite locations in the left menu, as in Shop & Ship: every starred
@@ -77,6 +78,7 @@
     nav.querySelectorAll('[data-fav-link]').forEach((n) => n.remove());
     // No star at rest (Igor 12-10). Hovering or focusing the row shows a small
     // remove button, which takes the location out of favorites everywhere.
+    markLocationParent(codes.includes(current));
     anchor.insertAdjacentHTML('afterend', codes.map(byCode).filter(Boolean).map((f) =>
       `<div class="sidebar-fav" data-fav-link>
         <a class="sidebar-link${f.code === current ? ' sidebar-link-active' : ''}" href="${root}pages/location.html?code=${f.code}"${f.code === current ? ' aria-current="page"' : ''}>
@@ -101,6 +103,43 @@
     // Keep keyboard focus in the menu after the row disappears.
     (next && next.querySelector('a') || document.querySelector('[data-fav-anchor]'))?.focus();
   });
+  // A location that isn't a starred favorite highlights All Addresses, its
+  // parent in the menu, as Shop & Ship does (Igor 12-10).
+  function markLocationParent(isFav) {
+    if (page !== 'location') return;
+    const parent = document.querySelector('.sidebar-link[data-page="all-locations"]');
+    if (!parent) return;
+    const ic = parent.querySelector('img[data-active-src]');
+    if (ic && !ic.dataset.idleSrc) ic.dataset.idleSrc = ic.getAttribute('src');
+    parent.classList.toggle('sidebar-link-active', !isFav);
+    if (ic) { ic.src = isFav ? ic.dataset.idleSrc : ic.dataset.activeSrc; ic.classList.toggle('nav-ic-filled', !isFav); }
+  }
+
+  // Back arrow, as in Shop & Ship: returns to wherever you came from (dashboard,
+  // All Addresses, …); with no in-app history it goes to its href. Hidden when
+  // the page was opened from the left menu, which is already the way back.
+  const MENU_NAV_KEY = 'myus.menu-nav';
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('.sidebar a[href]');
+    if (!a) return;
+    try { sessionStorage.setItem(MENU_NAV_KEY, JSON.stringify({ href: a.pathname + a.search, t: Date.now() })); } catch (err) {}
+  }, true);
+  function wireBackLinks() {
+    let fromMenu = false;
+    try {
+      const m = JSON.parse(sessionStorage.getItem(MENU_NAV_KEY) || 'null');
+      fromMenu = !!m && m.href === location.pathname + location.search && Date.now() - m.t < 5000;
+    } catch (e) {}
+    document.querySelectorAll('[data-back]').forEach((b) => {
+      if (fromMenu) { b.hidden = true; return; }
+      b.addEventListener('click', (e) => {
+        let sameSite = false;
+        try { sameSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (err) {}
+        if (sameSite && history.length > 1) { e.preventDefault(); history.back(); }
+      });
+    });
+  }
+
   window.addEventListener('myus:favs', renderFavorites);
   window.addEventListener('storage', (e) => { if (e.key === FAV_KEY) renderFavorites(); });
 
