@@ -469,11 +469,12 @@
 
 /* ─── Package statuses ──────────────────────────────────────────────────
    One colour per status, from Design System tokens. --st is the status
-   colour, --st-on the text that sits on it (checked for contrast). */
+   colour, --st-on the text that sits on it. All white (Igor 12-10); white on
+   yellow-600 and orange-600 is about 3:1, under the 4.5:1 AA asks for. */
 .is-ready   { --st: var(--green-500);  --st-on: var(--base-white); }
 .is-action  { --st: var(--red-500);    --st-on: var(--base-white); }
-.is-review  { --st: var(--yellow-600); --st-on: var(--navy-900); }
-.is-queue   { --st: var(--orange-600); --st-on: var(--navy-900); }
+.is-review  { --st: var(--yellow-600); --st-on: var(--base-white, #fff); }
+.is-queue   { --st: var(--orange-600); --st-on: var(--base-white, #fff); }
 .is-shipped { --st: var(--blue-500);   --st-on: var(--base-white); }
 
 .ma-dot { flex: none; display: inline-block; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--st); }
